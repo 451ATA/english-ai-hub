@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-space-grotesk: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --bg-main: #030604;
+  --bg-secondary: #080D0A;
+  --bg-card: #0D1511;
+  --accent-primary: #00E68A;
+  --accent-secondary: #087A49;
+  --accent-muted: #174A32;
+  --text-primary: #F5F7F5;
+  --text-secondary: #929D96;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #030604;
+  color: #F5F7F5;
+}
+
+body {
+  background-color: #030604;
+  color: #F5F7F5;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+}
+
+.studio-card {
+  background: linear-gradient(180deg, rgba(13, 21, 17, 0.92) 0%, rgba(8, 13, 10, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.studio-card:hover {
+  border-color: rgba(0, 230, 138, 0.28);
+  box-shadow: 0 0 32px -8px rgba(0, 230, 138, 0.16);
+}
+
+.studio-input {
+  background-color: #080D0A;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  color: #F5F7F5;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.studio-input:focus {
+  outline: none;
+  border-color: #00E68A;
+  box-shadow: 0 0 0 3px rgba(0, 230, 138, 0.12);
+}
+
+.emerald-pill {
+  background: rgba(0, 230, 138, 0.1);
+  border: 1px solid rgba(0, 230, 138, 0.28);
+  color: #00E68A;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030604;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #174A32;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #087A49;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  nav, footer, .no-print {
+    display: none !important;
+  }
+}
