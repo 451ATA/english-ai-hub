@@ -206,25 +206,25 @@ export default function LivingTextbookPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Centerpiece Showcase Header */}
-      <div className="rounded-[20px] border border-[#00E68A]/30 bg-gradient-to-br from-[#0D1511] via-[#080D0A] to-[#030604] p-6 sm:p-8 shadow-emerald">
+      <div className="rounded-[20px] border border-[#A855F7]/30 bg-gradient-to-br from-[#110D1C] via-[#0A0812] to-[#05030A] p-6 sm:p-8 shadow-purple">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full emerald-pill px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em]">
+            <span className="inline-flex items-center gap-2 rounded-full purple-pill px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em]">
               <Sparkles className="h-3.5 w-3.5" />
               <span>SIGNATURE FEATURE • SEMINAR WORKFLOW</span>
             </span>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#F5F7F5]">
+            <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#F7F5FA]">
               AI Living Textbook
             </h1>
-            <p className="text-sm sm:text-base text-[#929D96]">
+            <p className="text-sm sm:text-base text-[#9D96AA]">
               Upload a textbook page (JPG, PNG, PDF), paste a passage, or choose a sample unit. Transform it instantaneously into an 8-tab interactive lesson calibrated to Grade 5–11 and CEFR A1–B2.
             </p>
           </div>
 
           {/* Instant Level & Grade Adaptation Controls */}
-          <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-[#030604]/80 p-4">
+          <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-[#05030A]/80 p-4">
             <div>
-              <label className="block text-[10px] uppercase tracking-wider text-[#929D96] mb-1">Grade</label>
+              <label className="block text-[10px] uppercase tracking-wider text-[#9D96AA] mb-1">Grade</label>
               <select
                 value={personalization.grade}
                 onChange={(e) => {
@@ -242,7 +242,7 @@ export default function LivingTextbookPage() {
               </select>
             </div>
             <div>
-              <label className="block text-[10px] uppercase tracking-wider text-[#929D96] mb-1">CEFR Level</label>
+              <label className="block text-[10px] uppercase tracking-wider text-[#9D96AA] mb-1">CEFR Level</label>
               <div className="flex gap-1">
                 {(["A1", "A2", "B1", "B2"] as EnglishLevel[]).map((lvl) => (
                   <button
@@ -254,8 +254,8 @@ export default function LivingTextbookPage() {
                     }}
                     className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
                       personalization.level === lvl
-                        ? "bg-[#00E68A] text-[#030604]"
-                        : "border border-white/10 bg-[#0D1511] text-[#929D96] hover:text-[#F5F7F5]"
+                        ? "bg-[#A855F7] text-[#05030A]"
+                        : "border border-white/10 bg-[#110D1C] text-[#9D96AA] hover:text-[#F7F5FA]"
                     }`}
                   >
                     {lvl}
@@ -285,8 +285,8 @@ export default function LivingTextbookPage() {
           onClick={() => fileInputRef.current?.click()}
           className={`lg:col-span-5 cursor-pointer rounded-[20px] border-2 border-dashed p-6 flex flex-col items-center justify-center text-center space-y-3 transition ${
             dragActive
-              ? "border-[#00E68A] bg-[#00E68A]/10"
-              : "border-white/15 bg-[#080D0A]/90 hover:border-[#00E68A]/50"
+              ? "border-[#A855F7] bg-[#A855F7]/10"
+              : "border-white/15 bg-[#0A0812]/90 hover:border-[#A855F7]/50"
           }`}
         >
           <input
@@ -306,27 +306,27 @@ export default function LivingTextbookPage() {
               className="max-h-40 rounded-xl border border-white/10 object-contain"
             />
           ) : (
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#00E68A]/30 bg-[#0D1511] text-[#00E68A]">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#A855F7]/30 bg-[#110D1C] text-[#A855F7]">
               <Upload className="h-5 w-5" />
             </div>
           )}
           <div className="space-y-1">
-            <div className="font-display text-sm font-semibold text-[#F5F7F5]">
+            <div className="font-display text-sm font-semibold text-[#F7F5FA]">
               {selectedFile ? selectedFile.name : "Drop Textbook Page (PDF, JPG, PNG)"}
             </div>
-            <p className="text-xs text-[#929D96]">
+            <p className="text-xs text-[#9D96AA]">
               Drag and drop a textbook scan or click to browse files from your device.
             </p>
           </div>
-          <div className="flex items-center gap-3 text-[11px] text-[#929D96]">
+          <div className="flex items-center gap-3 text-[11px] text-[#9D96AA]">
             <span className="inline-flex items-center gap-1">
-              <ImageIcon className="h-3.5 w-3.5 text-[#00E68A]" /> JPG / PNG
+              <ImageIcon className="h-3.5 w-3.5 text-[#A855F7]" /> JPG / PNG
             </span>
             <span className="inline-flex items-center gap-1">
-              <FileText className="h-3.5 w-3.5 text-[#00E68A]" /> PDF
+              <FileText className="h-3.5 w-3.5 text-[#A855F7]" /> PDF
             </span>
             <span className="inline-flex items-center gap-1">
-              <Type className="h-3.5 w-3.5 text-[#00E68A]" /> Text
+              <Type className="h-3.5 w-3.5 text-[#A855F7]" /> Text
             </span>
           </div>
         </div>
@@ -334,7 +334,7 @@ export default function LivingTextbookPage() {
         {/* Passage / Topic + Seminar Presets */}
         <div className="lg:col-span-7 studio-card p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">
               Seminar Quick-Load Units
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -349,7 +349,7 @@ export default function LivingTextbookPage() {
                     setPastedText(preset.text);
                     updatePersonalization({ grade: preset.grade, level: preset.level, topic: preset.title });
                   }}
-                  className="rounded-lg border border-white/10 bg-[#080D0A] px-2.5 py-1 text-[11px] text-[#929D96] hover:border-[#00E68A]/40 hover:text-[#00E68A] transition"
+                  className="rounded-lg border border-white/10 bg-[#0A0812] px-2.5 py-1 text-[11px] text-[#9D96AA] hover:border-[#A855F7]/40 hover:text-[#A855F7] transition"
                 >
                   {preset.title.split(":")[0]}
                 </button>
@@ -374,14 +374,14 @@ export default function LivingTextbookPage() {
           />
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs text-[#929D96]">
+            <span className="text-xs text-[#9D96AA]">
               Analyzes topic, vocabulary + Kazakh, grammar, 3 reading levels & 5 exercise formats.
             </span>
             <button
               type="button"
               disabled={loading}
               onClick={() => transformTextbook()}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#00E68A] px-6 py-2.5 text-sm font-semibold text-[#030604] hover:bg-[#19f59d] shadow-emerald-sm disabled:opacity-60 transition"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#A855F7] px-6 py-2.5 text-sm font-semibold text-[#05030A] hover:bg-[#C084FC] shadow-purple-sm disabled:opacity-60 transition"
             >
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
               <span>Transform into Interactive Lesson</span>
@@ -400,8 +400,8 @@ export default function LivingTextbookPage() {
           { label: "Mode", val: lesson.mode === "live" ? "Live AI Vision/LLM" : "Studio Demo Engine" },
         ].map((item) => (
           <div key={item.label} className="studio-card p-4">
-            <div className="text-[10px] uppercase tracking-[0.16em] text-[#929D96]">{item.label}</div>
-            <div className="font-display text-sm font-semibold text-[#00E68A] mt-1 truncate">{item.val}</div>
+            <div className="text-[10px] uppercase tracking-[0.16em] text-[#9D96AA]">{item.label}</div>
+            <div className="font-display text-sm font-semibold text-[#A855F7] mt-1 truncate">{item.val}</div>
           </div>
         ))}
       </div>
@@ -419,8 +419,8 @@ export default function LivingTextbookPage() {
                   onClick={() => setActiveTab(tb.id)}
                   className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium transition ${
                     active
-                      ? "bg-[#00E68A] text-[#030604] font-semibold"
-                      : "border border-white/10 bg-[#080D0A] text-[#929D96] hover:text-[#F5F7F5]"
+                      ? "bg-[#A855F7] text-[#05030A] font-semibold"
+                      : "border border-white/10 bg-[#0A0812] text-[#9D96AA] hover:text-[#F7F5FA]"
                   }`}
                 >
                   <tb.icon className="h-3.5 w-3.5" />
@@ -462,27 +462,27 @@ export default function LivingTextbookPage() {
         {activeTab === "overview" && (
           <div className="grid gap-6 lg:grid-cols-12">
             <div className="lg:col-span-7 space-y-4">
-              <h2 className="font-display text-2xl font-bold text-[#F5F7F5]">{lesson.sourceTitle}</h2>
-              <p className="text-sm sm:text-base text-[#929D96] leading-relaxed">{lesson.overview.summary}</p>
-              <div className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-2">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">Main Ideas</div>
-                <ul className="space-y-1.5 text-sm text-[#F5F7F5]">
+              <h2 className="font-display text-2xl font-bold text-[#F7F5FA]">{lesson.sourceTitle}</h2>
+              <p className="text-sm sm:text-base text-[#9D96AA] leading-relaxed">{lesson.overview.summary}</p>
+              <div className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-2">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">Main Ideas</div>
+                <ul className="space-y-1.5 text-sm text-[#F7F5FA]">
                   {lesson.overview.mainIdeas.map((idea, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-[#00E68A] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-4 w-4 text-[#A855F7] shrink-0 mt-0.5" />
                       <span>{idea}</span>
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
-            <div className="lg:col-span-5 rounded-2xl border border-white/10 bg-[#080D0A] p-5 space-y-3">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">
+            <div className="lg:col-span-5 rounded-2xl border border-white/10 bg-[#0A0812] p-5 space-y-3">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">
                 Learning Objectives (Grade {lesson.grade} • {lesson.level})
               </div>
-              <ul className="space-y-2.5 text-sm text-[#F5F7F5]">
+              <ul className="space-y-2.5 text-sm text-[#F7F5FA]">
                 {lesson.overview.objectives.map((obj, idx) => (
-                  <li key={idx} className="rounded-xl border border-white/10 bg-[#0D1511] p-3">
+                  <li key={idx} className="rounded-xl border border-white/10 bg-[#110D1C] p-3">
                     {obj}
                   </li>
                 ))}
@@ -495,35 +495,35 @@ export default function LivingTextbookPage() {
         {activeTab === "vocabulary" && (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {lesson.vocabulary.map((v) => (
-              <div key={v.word} className="rounded-2xl border border-white/10 bg-[#080D0A] p-5 space-y-2.5">
+              <div key={v.word} className="rounded-2xl border border-white/10 bg-[#0A0812] p-5 space-y-2.5">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="font-display text-lg font-bold text-[#F5F7F5]">{v.word}</div>
-                    <div className="text-xs text-[#929D96]">
+                    <div className="font-display text-lg font-bold text-[#F7F5FA]">{v.word}</div>
+                    <div className="text-xs text-[#9D96AA]">
                       {v.phonetic} • {v.partOfSpeech}
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => speakText(`${v.word}. ${v.example}`)}
-                    className="rounded-lg border border-white/10 p-2 text-[#00E68A] hover:bg-[#00E68A]/10"
+                    className="rounded-lg border border-white/10 p-2 text-[#A855F7] hover:bg-[#A855F7]/10"
                     title="Pronounce"
                   >
                     <Volume2 className="h-4 w-4" />
                   </button>
                 </div>
-                <div className="inline-block rounded-lg bg-[#00E68A]/10 border border-[#00E68A]/25 px-2.5 py-0.5 text-xs font-medium text-[#00E68A]">
+                <div className="inline-block rounded-lg bg-[#A855F7]/10 border border-[#A855F7]/25 px-2.5 py-0.5 text-xs font-medium text-[#A855F7]">
                   ҚАЗ: {v.translationKz}
                 </div>
-                <p className="text-xs text-[#F5F7F5] leading-relaxed">{v.definition}</p>
-                <p className="text-xs italic text-[#929D96]">&ldquo;{v.example}&rdquo;</p>
+                <p className="text-xs text-[#F7F5FA] leading-relaxed">{v.definition}</p>
+                <p className="text-xs italic text-[#9D96AA]">&ldquo;{v.example}&rdquo;</p>
                 <button
                   type="button"
                   onClick={() => {
                     markWordMastered(v.word);
                     notify(`Added "${v.word}" to mastered vocabulary`);
                   }}
-                  className="text-[11px] font-semibold text-[#00E68A] hover:underline"
+                  className="text-[11px] font-semibold text-[#A855F7] hover:underline"
                 >
                   + Mark Mastered
                 </button>
@@ -536,28 +536,28 @@ export default function LivingTextbookPage() {
         {activeTab === "grammar" && (
           <div className="space-y-6">
             {lesson.grammar.map((g, gi) => (
-              <div key={gi} className="rounded-2xl border border-white/10 bg-[#080D0A] p-5 space-y-4">
+              <div key={gi} className="rounded-2xl border border-white/10 bg-[#0A0812] p-5 space-y-4">
                 <div>
-                  <h3 className="font-display text-lg font-bold text-[#00E68A]">{g.structure}</h3>
-                  <p className="text-sm text-[#929D96] mt-1">{g.explanation}</p>
+                  <h3 className="font-display text-lg font-bold text-[#A855F7]">{g.structure}</h3>
+                  <p className="text-sm text-[#9D96AA] mt-1">{g.explanation}</p>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-2.5">
                   {g.examples.map((ex, i) => (
-                    <div key={i} className="rounded-xl border border-white/10 bg-[#0D1511] p-3 text-xs text-[#F5F7F5]">
+                    <div key={i} className="rounded-xl border border-white/10 bg-[#110D1C] p-3 text-xs text-[#F7F5FA]">
                       &ldquo;{ex}&rdquo;
                     </div>
                   ))}
                 </div>
                 <div className="space-y-3 pt-2 border-t border-white/10">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#929D96]">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#9D96AA]">
                     Interactive Grammar Check
                   </div>
                   {g.practice.map((p) => {
                     const pick = grammarAnswers[p.id];
                     const ok = pick === p.answer;
                     return (
-                      <div key={p.id} className="rounded-xl border border-white/10 bg-[#0D1511] p-4 space-y-2.5">
-                        <div className="text-sm text-[#F5F7F5]">{p.prompt}</div>
+                      <div key={p.id} className="rounded-xl border border-white/10 bg-[#110D1C] p-4 space-y-2.5">
+                        <div className="text-sm text-[#F7F5FA]">{p.prompt}</div>
                         <div className="flex flex-wrap gap-2">
                           {p.options.map((opt) => (
                             <button
@@ -567,9 +567,9 @@ export default function LivingTextbookPage() {
                               className={`rounded-lg border px-3 py-1.5 text-xs transition ${
                                 pick === opt
                                   ? opt === p.answer
-                                    ? "border-[#00E68A] bg-[#00E68A]/15 text-[#00E68A]"
+                                    ? "border-[#A855F7] bg-[#A855F7]/15 text-[#A855F7]"
                                     : "border-rose-400/50 bg-rose-500/10 text-rose-300"
-                                  : "border-white/10 bg-[#080D0A] text-[#929D96]"
+                                  : "border-white/10 bg-[#0A0812] text-[#9D96AA]"
                               }`}
                             >
                               {opt}
@@ -577,7 +577,7 @@ export default function LivingTextbookPage() {
                           ))}
                         </div>
                         {pick && (
-                          <div className={`text-xs ${ok ? "text-[#00E68A]" : "text-amber-300"}`}>
+                          <div className={`text-xs ${ok ? "text-[#A855F7]" : "text-amber-300"}`}>
                             {ok ? "Correct! " : `Correct answer: ${p.answer}. `}
                             {p.explanation}
                           </div>
@@ -603,8 +603,8 @@ export default function LivingTextbookPage() {
                     onClick={() => setReadingMode(mode)}
                     className={`rounded-xl px-4 py-2 text-xs font-semibold capitalize transition ${
                       readingMode === mode
-                        ? "bg-[#00E68A] text-[#030604]"
-                        : "border border-white/10 bg-[#080D0A] text-[#929D96]"
+                        ? "bg-[#A855F7] text-[#05030A]"
+                        : "border border-white/10 bg-[#0A0812] text-[#9D96AA]"
                     }`}
                   >
                     {mode} Text
@@ -614,13 +614,13 @@ export default function LivingTextbookPage() {
               <button
                 type="button"
                 onClick={() => speakText(lesson.reading[readingMode])}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#080D0A] px-3.5 py-2 text-xs text-[#00E68A]"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0A0812] px-3.5 py-2 text-xs text-[#A855F7]"
               >
                 <Volume2 className="h-4 w-4" />
                 <span>Read Aloud</span>
               </button>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-[#080D0A] p-6 text-base leading-relaxed text-[#F5F7F5] whitespace-pre-line">
+            <div className="rounded-2xl border border-white/10 bg-[#0A0812] p-6 text-base leading-relaxed text-[#F7F5FA] whitespace-pre-line">
               {lesson.reading[readingMode]}
             </div>
           </div>
@@ -630,25 +630,25 @@ export default function LivingTextbookPage() {
         {activeTab === "speaking" && (
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="space-y-4">
-              <div className="rounded-2xl border border-white/10 bg-[#080D0A] p-5 space-y-3">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">
+              <div className="rounded-2xl border border-white/10 bg-[#0A0812] p-5 space-y-3">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">
                   Discussion Questions
                 </div>
-                <ol className="list-decimal list-inside space-y-2 text-sm text-[#F5F7F5]">
+                <ol className="list-decimal list-inside space-y-2 text-sm text-[#F7F5FA]">
                   {lesson.speaking.discussionQuestions.map((dq, i) => (
                     <li key={i}>{dq}</li>
                   ))}
                 </ol>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-[#080D0A] p-5 space-y-3">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">
+              <div className="rounded-2xl border border-white/10 bg-[#0A0812] p-5 space-y-3">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">
                   Retelling Keywords
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {lesson.speaking.retellingKeywords.map((kw) => (
                     <span
                       key={kw}
-                      className="rounded-xl border border-[#00E68A]/30 bg-[#00E68A]/10 px-3 py-1 text-xs font-medium text-[#00E68A]"
+                      className="rounded-xl border border-[#A855F7]/30 bg-[#A855F7]/10 px-3 py-1 text-xs font-medium text-[#A855F7]"
                     >
                       {kw}
                     </span>
@@ -658,14 +658,14 @@ export default function LivingTextbookPage() {
             </div>
 
             <div className="space-y-3">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">
                 Roleplay Conversation Prompts
               </div>
               {lesson.speaking.conversationPrompts.map((cp, i) => (
-                <div key={i} className="rounded-2xl border border-white/10 bg-[#080D0A] p-5 space-y-2">
-                  <div className="font-display text-sm font-bold text-[#F5F7F5]">{cp.scenario}</div>
-                  <p className="text-xs text-[#00E68A]">{cp.roleA}</p>
-                  <p className="text-xs text-[#929D96]">{cp.roleB}</p>
+                <div key={i} className="rounded-2xl border border-white/10 bg-[#0A0812] p-5 space-y-2">
+                  <div className="font-display text-sm font-bold text-[#F7F5FA]">{cp.scenario}</div>
+                  <p className="text-xs text-[#A855F7]">{cp.roleA}</p>
+                  <p className="text-xs text-[#9D96AA]">{cp.roleB}</p>
                 </div>
               ))}
             </div>
@@ -675,12 +675,12 @@ export default function LivingTextbookPage() {
         {/* TAB 6: EXERCISES (INSTANT GRADING + EXPLANATION + SCORE) */}
         {activeTab === "exercises" && (
           <div className="space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#00E68A]/30 bg-[#00E68A]/10 px-5 py-3">
-              <div className="text-sm font-semibold text-[#F5F7F5]">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#A855F7]/30 bg-[#A855F7]/10 px-5 py-3">
+              <div className="text-sm font-semibold text-[#F7F5FA]">
                 Interactive Knowledge Check — Instant Grading
               </div>
               <div className="flex items-center gap-4">
-                <span className="font-display text-base font-bold text-[#00E68A]">
+                <span className="font-display text-base font-bold text-[#A855F7]">
                   Score: {earnedPoints} / {totalExercises}
                 </span>
                 <button
@@ -692,7 +692,7 @@ export default function LivingTextbookPage() {
                       lesson.id
                     )
                   }
-                  className="rounded-xl bg-[#00E68A] px-3.5 py-1.5 text-xs font-semibold text-[#030604]"
+                  className="rounded-xl bg-[#A855F7] px-3.5 py-1.5 text-xs font-semibold text-[#05030A]"
                 >
                   Save Score to Progress
                 </button>
@@ -701,13 +701,13 @@ export default function LivingTextbookPage() {
 
             {/* Multiple Choice */}
             <div className="space-y-3">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">1. Multiple Choice</div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">1. Multiple Choice</div>
               {lesson.exercises.mcq.map((q) => {
                 const pick = mcqAnswers[q.id];
                 const ok = pick === q.answer;
                 return (
-                  <div key={q.id} className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-3">
-                    <div className="text-sm font-medium text-[#F5F7F5]">{q.prompt}</div>
+                  <div key={q.id} className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-3">
+                    <div className="text-sm font-medium text-[#F7F5FA]">{q.prompt}</div>
                     <div className="grid sm:grid-cols-2 gap-2">
                       {q.options.map((opt) => (
                         <button
@@ -717,9 +717,9 @@ export default function LivingTextbookPage() {
                           className={`rounded-xl border p-3 text-left text-xs transition ${
                             pick === opt
                               ? opt === q.answer
-                                ? "border-[#00E68A] bg-[#00E68A]/15 text-[#00E68A]"
+                                ? "border-[#A855F7] bg-[#A855F7]/15 text-[#A855F7]"
                                 : "border-rose-400/50 bg-rose-500/10 text-rose-300"
-                              : "border-white/10 bg-[#0D1511] text-[#929D96] hover:text-[#F5F7F5]"
+                              : "border-white/10 bg-[#110D1C] text-[#9D96AA] hover:text-[#F7F5FA]"
                           }`}
                         >
                           {opt}
@@ -727,7 +727,7 @@ export default function LivingTextbookPage() {
                       ))}
                     </div>
                     {pick && (
-                      <div className={`flex items-start gap-2 text-xs ${ok ? "text-[#00E68A]" : "text-amber-300"}`}>
+                      <div className={`flex items-start gap-2 text-xs ${ok ? "text-[#A855F7]" : "text-amber-300"}`}>
                         {ok ? <CheckCircle2 className="h-4 w-4 shrink-0" /> : <XCircle className="h-4 w-4 shrink-0" />}
                         <span>
                           <strong>{ok ? "Correct!" : `Correct answer: ${q.answer}.`}</strong> {q.explanation}
@@ -741,14 +741,14 @@ export default function LivingTextbookPage() {
 
             {/* Fill in the Gap */}
             <div className="space-y-3">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">2. Fill in the Gap</div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">2. Fill in the Gap</div>
               {lesson.exercises.gapFill.map((g) => {
                 const checked = gapChecked[g.id];
                 const val = gapInputs[g.id] || "";
                 const ok = val.trim().toLowerCase() === g.answer.toLowerCase();
                 return (
-                  <div key={g.id} className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-3">
-                    <div className="text-sm text-[#F5F7F5]">{g.sentence}</div>
+                  <div key={g.id} className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-3">
+                    <div className="text-sm text-[#F7F5FA]">{g.sentence}</div>
                     <div className="flex flex-wrap items-center gap-2">
                       <input
                         type="text"
@@ -760,13 +760,13 @@ export default function LivingTextbookPage() {
                       <button
                         type="button"
                         onClick={() => setGapChecked((p) => ({ ...p, [g.id]: true }))}
-                        className="rounded-xl bg-[#00E68A] px-3.5 py-1.5 text-xs font-semibold text-[#030604]"
+                        className="rounded-xl bg-[#A855F7] px-3.5 py-1.5 text-xs font-semibold text-[#05030A]"
                       >
                         Check Answer
                       </button>
                     </div>
                     {checked && (
-                      <div className={`text-xs ${ok ? "text-[#00E68A]" : "text-amber-300"}`}>
+                      <div className={`text-xs ${ok ? "text-[#A855F7]" : "text-amber-300"}`}>
                         {ok ? "Correct! " : `Correct answer: ${g.answer}. `}
                         {g.explanation}
                       </div>
@@ -778,13 +778,13 @@ export default function LivingTextbookPage() {
 
             {/* True / False */}
             <div className="space-y-3">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">3. True / False</div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">3. True / False</div>
               {lesson.exercises.trueFalse.map((tf) => {
                 const pick = tfAnswers[tf.id];
                 const ok = pick === tf.answer;
                 return (
-                  <div key={tf.id} className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-2.5">
-                    <div className="text-sm text-[#F5F7F5]">{tf.statement}</div>
+                  <div key={tf.id} className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-2.5">
+                    <div className="text-sm text-[#F7F5FA]">{tf.statement}</div>
                     <div className="flex gap-2">
                       {(["True", "False"] as const).map((opt) => (
                         <button
@@ -794,9 +794,9 @@ export default function LivingTextbookPage() {
                           className={`rounded-xl border px-4 py-1.5 text-xs font-semibold ${
                             pick === opt
                               ? opt === tf.answer
-                                ? "border-[#00E68A] bg-[#00E68A]/15 text-[#00E68A]"
+                                ? "border-[#A855F7] bg-[#A855F7]/15 text-[#A855F7]"
                                 : "border-rose-400/50 bg-rose-500/10 text-rose-300"
-                              : "border-white/10 bg-[#0D1511] text-[#929D96]"
+                              : "border-white/10 bg-[#110D1C] text-[#9D96AA]"
                           }`}
                         >
                           {opt}
@@ -804,7 +804,7 @@ export default function LivingTextbookPage() {
                       ))}
                     </div>
                     {pick && (
-                      <div className={`text-xs ${ok ? "text-[#00E68A]" : "text-amber-300"}`}>
+                      <div className={`text-xs ${ok ? "text-[#A855F7]" : "text-amber-300"}`}>
                         {ok ? "Correct! " : `Correct answer: ${tf.answer}. `}
                         {tf.explanation}
                       </div>
@@ -816,14 +816,14 @@ export default function LivingTextbookPage() {
 
             {/* Short Answer */}
             <div className="space-y-3">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">4. Short Answer</div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">4. Short Answer</div>
               {lesson.exercises.shortAnswer.map((sa) => {
                 const checked = shortChecked[sa.id];
                 const val = shortInputs[sa.id] || "";
                 const hasConcept = sa.keywords.some((kw) => val.toLowerCase().includes(kw));
                 return (
-                  <div key={sa.id} className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-3">
-                    <div className="text-sm text-[#F5F7F5]">{sa.prompt}</div>
+                  <div key={sa.id} className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-3">
+                    <div className="text-sm text-[#F7F5FA]">{sa.prompt}</div>
                     <textarea
                       rows={2}
                       value={val}
@@ -834,17 +834,17 @@ export default function LivingTextbookPage() {
                     <button
                       type="button"
                       onClick={() => setShortChecked((p) => ({ ...p, [sa.id]: true }))}
-                      className="rounded-xl bg-[#00E68A] px-4 py-1.5 text-xs font-semibold text-[#030604]"
+                      className="rounded-xl bg-[#A855F7] px-4 py-1.5 text-xs font-semibold text-[#05030A]"
                     >
                       Check Response
                     </button>
                     {checked && (
                       <div className="text-xs space-y-1">
-                        <div className={hasConcept ? "text-[#00E68A]" : "text-amber-300"}>
+                        <div className={hasConcept ? "text-[#A855F7]" : "text-amber-300"}>
                           {hasConcept ? "Strong response! Key concepts detected." : "Review key ideas and compare below."}
                         </div>
-                        <div className="text-[#929D96]">Model Answer: {sa.sampleAnswer}</div>
-                        <div className="text-[#929D96]">{sa.explanation}</div>
+                        <div className="text-[#9D96AA]">Model Answer: {sa.sampleAnswer}</div>
+                        <div className="text-[#9D96AA]">{sa.explanation}</div>
                       </div>
                     )}
                   </div>
@@ -858,8 +858,8 @@ export default function LivingTextbookPage() {
         {activeTab === "games" && (
           <div className="grid gap-6 lg:grid-cols-2">
             {/* Vocabulary Matching */}
-            <div className="rounded-2xl border border-white/10 bg-[#080D0A] p-5 space-y-4">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">
+            <div className="rounded-2xl border border-white/10 bg-[#0A0812] p-5 space-y-4">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">
                 Vocabulary Matching
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -874,10 +874,10 @@ export default function LivingTextbookPage() {
                         onClick={() => setActiveMatchWord(pair.word)}
                         className={`w-full rounded-xl border p-3 text-left text-xs font-semibold ${
                           done
-                            ? "border-[#00E68A]/30 bg-[#00E68A]/10 text-[#00E68A]"
+                            ? "border-[#A855F7]/30 bg-[#A855F7]/10 text-[#A855F7]"
                             : activeMatchWord === pair.word
-                            ? "border-[#00E68A] bg-[#00E68A]/20 text-[#00E68A]"
-                            : "border-white/10 bg-[#0D1511] text-[#F5F7F5]"
+                            ? "border-[#A855F7] bg-[#A855F7]/20 text-[#A855F7]"
+                            : "border-white/10 bg-[#110D1C] text-[#F7F5FA]"
                         }`}
                       >
                         {pair.word}
@@ -905,8 +905,8 @@ export default function LivingTextbookPage() {
                         }}
                         className={`w-full rounded-xl border p-3 text-left text-xs ${
                           done
-                            ? "border-[#00E68A]/30 bg-[#00E68A]/10 text-[#00E68A]"
-                            : "border-white/10 bg-[#0D1511] text-[#929D96] hover:text-[#F5F7F5]"
+                            ? "border-[#A855F7]/30 bg-[#A855F7]/10 text-[#A855F7]"
+                            : "border-white/10 bg-[#110D1C] text-[#9D96AA] hover:text-[#F7F5FA]"
                         }`}
                       >
                         {pair.clue}
@@ -918,8 +918,8 @@ export default function LivingTextbookPage() {
             </div>
 
             {/* Rapid Quiz & Grammar Challenge */}
-            <div className="rounded-2xl border border-white/10 bg-[#080D0A] p-5 space-y-4">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">
+            <div className="rounded-2xl border border-white/10 bg-[#0A0812] p-5 space-y-4">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">
                 Grammar & Rapid Quiz Challenge
               </div>
               {[...lesson.games.grammarChallenge, ...lesson.games.rapidQuiz.map((r) => ({ ...r, prompt: r.question }))].map(
@@ -927,8 +927,8 @@ export default function LivingTextbookPage() {
                   const pick = gameAnswers[item.id];
                   const ok = pick === item.answer;
                   return (
-                    <div key={item.id} className="rounded-xl border border-white/10 bg-[#0D1511] p-4 space-y-2">
-                      <div className="text-xs font-medium text-[#F5F7F5]">{item.prompt}</div>
+                    <div key={item.id} className="rounded-xl border border-white/10 bg-[#110D1C] p-4 space-y-2">
+                      <div className="text-xs font-medium text-[#F7F5FA]">{item.prompt}</div>
                       <div className="grid grid-cols-2 gap-1.5">
                         {item.options.map((opt) => (
                           <button
@@ -938,9 +938,9 @@ export default function LivingTextbookPage() {
                             className={`rounded-lg border px-2.5 py-1.5 text-left text-[11px] ${
                               pick === opt
                                 ? opt === item.answer
-                                  ? "border-[#00E68A] bg-[#00E68A]/15 text-[#00E68A]"
+                                  ? "border-[#A855F7] bg-[#A855F7]/15 text-[#A855F7]"
                                   : "border-rose-400/50 bg-rose-500/10 text-rose-300"
-                                : "border-white/10 bg-[#080D0A] text-[#929D96]"
+                                : "border-white/10 bg-[#0A0812] text-[#9D96AA]"
                             }`}
                           >
                             {opt}
@@ -948,7 +948,7 @@ export default function LivingTextbookPage() {
                         ))}
                       </div>
                       {pick && (
-                        <div className={`text-[11px] ${ok ? "text-[#00E68A]" : "text-amber-300"}`}>
+                        <div className={`text-[11px] ${ok ? "text-[#A855F7]" : "text-amber-300"}`}>
                           {ok ? "Correct! " : `Answer: ${item.answer}. `}
                           {item.explanation}
                         </div>
@@ -964,10 +964,10 @@ export default function LivingTextbookPage() {
         {/* TAB 8: LISTENING */}
         {activeTab === "listening" && (
           <div className="space-y-5">
-            <div className="rounded-2xl border border-white/10 bg-[#080D0A] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="rounded-2xl border border-white/10 bg-[#0A0812] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h3 className="font-display text-lg font-bold text-[#F5F7F5]">{lesson.listening.title}</h3>
-                <p className="text-xs text-[#929D96]">Text-to-speech audio playback with speed control</p>
+                <h3 className="font-display text-lg font-bold text-[#F7F5FA]">{lesson.listening.title}</h3>
+                <p className="text-xs text-[#9D96AA]">Text-to-speech audio playback with speed control</p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <select
@@ -982,7 +982,7 @@ export default function LivingTextbookPage() {
                 <button
                   type="button"
                   onClick={() => speakText(lesson.listening.transcript)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#00E68A] px-4 py-2 text-xs font-semibold text-[#030604]"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#A855F7] px-4 py-2 text-xs font-semibold text-[#05030A]"
                 >
                   <Volume2 className="h-4 w-4" />
                   <span>Play Audio</span>
@@ -990,7 +990,7 @@ export default function LivingTextbookPage() {
                 <button
                   type="button"
                   onClick={stopSpeech}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0D1511] px-3 py-2 text-xs text-[#929D96]"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#110D1C] px-3 py-2 text-xs text-[#9D96AA]"
                 >
                   <Square className="h-3.5 w-3.5" />
                   <span>Stop</span>
@@ -998,8 +998,8 @@ export default function LivingTextbookPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 text-sm text-[#929D96] leading-relaxed">
-              <div className="text-[11px] uppercase tracking-wider text-[#00E68A] mb-1">Transcript</div>
+            <div className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 text-sm text-[#9D96AA] leading-relaxed">
+              <div className="text-[11px] uppercase tracking-wider text-[#A855F7] mb-1">Transcript</div>
               {lesson.listening.transcript}
             </div>
 
@@ -1008,8 +1008,8 @@ export default function LivingTextbookPage() {
                 const pick = listeningAnswers[lq.id];
                 const ok = pick === lq.answer;
                 return (
-                  <div key={lq.id} className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-2.5">
-                    <div className="text-sm font-medium text-[#F5F7F5]">{lq.question}</div>
+                  <div key={lq.id} className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-2.5">
+                    <div className="text-sm font-medium text-[#F7F5FA]">{lq.question}</div>
                     <div className="grid sm:grid-cols-2 gap-2">
                       {lq.options.map((opt) => (
                         <button
@@ -1019,9 +1019,9 @@ export default function LivingTextbookPage() {
                           className={`rounded-xl border p-3 text-left text-xs ${
                             pick === opt
                               ? opt === lq.answer
-                                ? "border-[#00E68A] bg-[#00E68A]/15 text-[#00E68A]"
+                                ? "border-[#A855F7] bg-[#A855F7]/15 text-[#A855F7]"
                                 : "border-rose-400/50 bg-rose-500/10 text-rose-300"
-                              : "border-white/10 bg-[#0D1511] text-[#929D96]"
+                              : "border-white/10 bg-[#110D1C] text-[#9D96AA]"
                           }`}
                         >
                           {opt}
@@ -1029,7 +1029,7 @@ export default function LivingTextbookPage() {
                       ))}
                     </div>
                     {pick && (
-                      <div className={`text-xs ${ok ? "text-[#00E68A]" : "text-amber-300"}`}>
+                      <div className={`text-xs ${ok ? "text-[#A855F7]" : "text-amber-300"}`}>
                         {ok ? "Correct! " : `Correct answer: ${lq.answer}. `}
                         {lq.explanation}
                       </div>

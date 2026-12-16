@@ -147,20 +147,20 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
       {/* Top Workspace Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#00E68A]">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A855F7]">
             TEACHER AI STUDIO
           </span>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#F5F7F5] mt-1">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#F7F5FA] mt-1">
             Smart Teaching & Curriculum Workspace
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-xl border border-white/10 bg-[#0D1511] px-3 py-1.5 text-xs text-[#929D96]">
-            Mode: <strong className="text-[#00E68A]">{aiMode === "live" ? "Live AI" : "Studio Demo"}</strong>
+          <span className="rounded-xl border border-white/10 bg-[#110D1C] px-3 py-1.5 text-xs text-[#9D96AA]">
+            Mode: <strong className="text-[#A855F7]">{aiMode === "live" ? "Live AI" : "Studio Demo"}</strong>
           </span>
           <Link
             href="/living-textbook"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#00E68A] px-4 py-2 text-xs font-semibold text-[#030604] hover:bg-[#19f59d] transition"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#A855F7] px-4 py-2 text-xs font-semibold text-[#05030A] hover:bg-[#C084FC] transition"
           >
             <Sparkles className="h-3.5 w-3.5" />
             <span>Open AI Living Textbook</span>
@@ -175,7 +175,7 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
       <div className="grid gap-6 lg:grid-cols-12 items-start">
         {/* Sidebar */}
         <aside className="lg:col-span-3 studio-card p-3 space-y-1 no-print">
-          <div className="px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#929D96]">
+          <div className="px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9D96AA]">
             Teacher Modules
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1">
@@ -188,8 +188,8 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                   onClick={() => setActiveTab(item.id)}
                   className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-medium transition ${
                     active
-                      ? "bg-[#00E68A]/14 text-[#00E68A] border border-[#00E68A]/30"
-                      : "text-[#929D96] hover:bg-white/[0.04] hover:text-[#F5F7F5] border border-transparent"
+                      ? "bg-[#A855F7]/14 text-[#A855F7] border border-[#A855F7]/30"
+                      : "text-[#9D96AA] hover:bg-white/[0.04] hover:text-[#F7F5FA] border border-transparent"
                   }`}
                 >
                   <item.icon className="h-4 w-4 shrink-0" />
@@ -207,20 +207,20 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
             <div className="space-y-6">
               <div className="studio-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                 <div className="space-y-2">
-                  <span className="text-xs uppercase tracking-[0.18em] text-[#00E68A] font-semibold">
+                  <span className="text-xs uppercase tracking-[0.18em] text-[#A855F7] font-semibold">
                     Welcome Back, Educator
                   </span>
-                  <h2 className="font-display text-2xl font-bold text-[#F5F7F5]">
+                  <h2 className="font-display text-2xl font-bold text-[#F7F5FA]">
                     Ready to build your Grade {personalization.grade} ({personalization.level}) lesson?
                   </h2>
-                  <p className="text-sm text-[#929D96] max-w-xl">
+                  <p className="text-sm text-[#9D96AA] max-w-xl">
                     Select any AI generator on the left or start directly with the flagship AI Living Textbook to convert a textbook scan into a full interactive unit.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActiveTab("lesson-plan")}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#00E68A] px-5 py-3 text-sm font-semibold text-[#030604] hover:bg-[#19f59d] shrink-0"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#A855F7] px-5 py-3 text-sm font-semibold text-[#05030A] hover:bg-[#C084FC] shrink-0"
                 >
                   <span>Create New Resource</span>
                   <ArrowRight className="h-4 w-4" />
@@ -229,7 +229,7 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
 
               {/* Quick AI Actions */}
               <div>
-                <h3 className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-[#929D96] mb-3">
+                <h3 className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-[#9D96AA] mb-3">
                   Quick AI Actions
                 </h3>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -245,10 +245,10 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                       onClick={() => setActiveTab(q.id)}
                       className="studio-card p-4 text-left space-y-1.5 group"
                     >
-                      <div className="font-display text-sm font-semibold text-[#F5F7F5] group-hover:text-[#00E68A] transition">
+                      <div className="font-display text-sm font-semibold text-[#F7F5FA] group-hover:text-[#A855F7] transition">
                         {q.title}
                       </div>
-                      <div className="text-xs text-[#929D96]">{q.desc}</div>
+                      <div className="text-xs text-[#9D96AA]">{q.desc}</div>
                     </button>
                   ))}
                 </div>
@@ -257,10 +257,10 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
               {/* Recent & Saved Materials */}
               <div className="studio-card p-6 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-display text-lg font-semibold text-[#F5F7F5]">
+                  <h3 className="font-display text-lg font-semibold text-[#F7F5FA]">
                     Recent & Saved Materials ({savedMaterials.length})
                   </h3>
-                  <Link href="/resources" className="text-xs font-semibold text-[#00E68A] hover:underline">
+                  <Link href="/resources" className="text-xs font-semibold text-[#A855F7] hover:underline">
                     Open Full Library
                   </Link>
                 </div>
@@ -268,12 +268,12 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                   {savedMaterials.slice(0, 5).map((mat) => (
                     <div key={mat.id} className="py-3 flex items-center justify-between gap-4">
                       <div>
-                        <div className="text-sm font-medium text-[#F5F7F5]">{mat.title}</div>
-                        <div className="text-xs text-[#929D96]">
+                        <div className="text-sm font-medium text-[#F7F5FA]">{mat.title}</div>
+                        <div className="text-xs text-[#9D96AA]">
                           Grade {mat.grade} • {mat.level} • {mat.tool} • {mat.createdAt}
                         </div>
                       </div>
-                      <span className="rounded-lg border border-[#00E68A]/25 bg-[#00E68A]/10 px-2.5 py-1 text-[11px] text-[#00E68A]">
+                      <span className="rounded-lg border border-[#A855F7]/25 bg-[#A855F7]/10 px-2.5 py-1 text-[11px] text-[#A855F7]">
                         {mat.mode === "live" ? "Live AI" : "Demo"}
                       </span>
                     </div>
@@ -289,15 +289,15 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
               <div className="studio-card p-6 space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h2 className="font-display text-xl font-bold text-[#F5F7F5]">AI Lesson Planner</h2>
-                    <p className="text-xs text-[#929D96]">
+                    <h2 className="font-display text-xl font-bold text-[#F7F5FA]">AI Lesson Planner</h2>
+                    <p className="text-xs text-[#9D96AA]">
                       Generates structured objectives, warm-up, main activities, assessment, reflection, and homework.
                     </p>
                   </div>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs text-[#929D96] mb-1">Lesson Duration</label>
+                    <label className="block text-xs text-[#9D96AA] mb-1">Lesson Duration</label>
                     <select
                       value={duration}
                       onChange={(e) => setDuration(e.target.value)}
@@ -310,7 +310,7 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs text-[#929D96] mb-1">Lesson Format</label>
+                    <label className="block text-xs text-[#9D96AA] mb-1">Lesson Format</label>
                     <select
                       value={format}
                       onChange={(e) => setFormat(e.target.value)}
@@ -323,7 +323,7 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                     </select>
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-xs text-[#929D96] mb-1">
+                    <label className="block text-xs text-[#9D96AA] mb-1">
                       Learning Objectives (optional — leave blank for AI auto-objectives)
                     </label>
                     <textarea
@@ -352,7 +352,7 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                       setLessonPlan
                     )
                   }
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#00E68A] px-5 py-2.5 text-sm font-semibold text-[#030604] hover:bg-[#19f59d] disabled:opacity-60 transition"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#A855F7] px-5 py-2.5 text-sm font-semibold text-[#05030A] hover:bg-[#C084FC] disabled:opacity-60 transition"
                 >
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
                   <span>Generate Lesson Plan</span>
@@ -363,8 +363,8 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                 <div className="studio-card p-6 space-y-5">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                     <div>
-                      <h3 className="font-display text-xl font-bold text-[#F5F7F5]">{lessonPlan.title}</h3>
-                      <p className="text-xs text-[#00E68A]">
+                      <h3 className="font-display text-xl font-bold text-[#F7F5FA]">{lessonPlan.title}</h3>
+                      <p className="text-xs text-[#A855F7]">
                         Grade {lessonPlan.grade} • {lessonPlan.level} • {lessonPlan.duration} • {lessonPlan.format}
                       </p>
                     </div>
@@ -397,73 +397,73 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                   </div>
 
                   <div className="grid gap-4 md:grid-cols-2">
-                    <div className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-2">
-                      <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">
+                    <div className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-2">
+                      <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">
                         Learning Objectives
                       </div>
-                      <ul className="space-y-1.5 text-sm text-[#F5F7F5]">
+                      <ul className="space-y-1.5 text-sm text-[#F7F5FA]">
                         {lessonPlan.objectives.map((obj, idx) => (
                           <li key={idx} className="flex items-start gap-2">
-                            <CheckCircle2 className="h-4 w-4 text-[#00E68A] shrink-0 mt-0.5" />
+                            <CheckCircle2 className="h-4 w-4 text-[#A855F7] shrink-0 mt-0.5" />
                             <span>{obj}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-2">
-                      <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">
+                    <div className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-2">
+                      <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">
                         Warm-Up ({lessonPlan.warmUp.duration})
                       </div>
-                      <div className="font-semibold text-sm text-[#F5F7F5]">{lessonPlan.warmUp.title}</div>
-                      <p className="text-sm text-[#929D96]">{lessonPlan.warmUp.instructions}</p>
+                      <div className="font-semibold text-sm text-[#F7F5FA]">{lessonPlan.warmUp.title}</div>
+                      <p className="text-sm text-[#9D96AA]">{lessonPlan.warmUp.instructions}</p>
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-2">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">Introduction</div>
-                    <p className="text-sm text-[#F5F7F5] leading-relaxed">{lessonPlan.introduction}</p>
+                  <div className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-2">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">Introduction</div>
+                    <p className="text-sm text-[#F7F5FA] leading-relaxed">{lessonPlan.introduction}</p>
                   </div>
 
                   <div className="space-y-3">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">
                       Main Learning Activities
                     </div>
                     {lessonPlan.mainActivities.map((act, i) => (
-                      <div key={i} className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-1.5">
+                      <div key={i} className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-1.5">
                         <div className="flex items-center justify-between">
-                          <span className="font-display text-sm font-semibold text-[#F5F7F5]">{act.step}</span>
-                          <span className="text-xs text-[#00E68A]">{act.duration}</span>
+                          <span className="font-display text-sm font-semibold text-[#F7F5FA]">{act.step}</span>
+                          <span className="text-xs text-[#A855F7]">{act.duration}</span>
                         </div>
-                        <p className="text-sm text-[#929D96]">{act.description}</p>
-                        <p className="text-xs text-[#00E68A]/90 pt-1">Teacher Tip: {act.teacherTip}</p>
+                        <p className="text-sm text-[#9D96AA]">{act.description}</p>
+                        <p className="text-xs text-[#A855F7]/90 pt-1">Teacher Tip: {act.teacherTip}</p>
                       </div>
                     ))}
                   </div>
 
                   <div className="grid gap-4 md:grid-cols-2">
-                    <div className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-2">
-                      <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">
+                    <div className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-2">
+                      <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">
                         Practice Tasks
                       </div>
-                      <ol className="list-decimal list-inside space-y-1.5 text-sm text-[#F5F7F5]">
+                      <ol className="list-decimal list-inside space-y-1.5 text-sm text-[#F7F5FA]">
                         {lessonPlan.practiceTasks.map((pt, i) => (
                           <li key={i}>{pt}</li>
                         ))}
                       </ol>
                     </div>
-                    <div className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-3 text-sm">
+                    <div className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-3 text-sm">
                       <div>
-                        <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">Assessment</div>
-                        <p className="text-[#F5F7F5] mt-1">{lessonPlan.assessment}</p>
+                        <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">Assessment</div>
+                        <p className="text-[#F7F5FA] mt-1">{lessonPlan.assessment}</p>
                       </div>
                       <div>
-                        <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">Reflection</div>
-                        <p className="text-[#929D96] mt-1">{lessonPlan.reflection}</p>
+                        <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">Reflection</div>
+                        <p className="text-[#9D96AA] mt-1">{lessonPlan.reflection}</p>
                       </div>
                       <div>
-                        <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">Homework</div>
-                        <p className="text-[#929D96] mt-1">{lessonPlan.homework}</p>
+                        <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">Homework</div>
+                        <p className="text-[#9D96AA] mt-1">{lessonPlan.homework}</p>
                       </div>
                     </div>
                   </div>
@@ -476,7 +476,7 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
           {activeTab === "grammar" && (
             <div className="space-y-6">
               <div className="studio-card p-6 space-y-4">
-                <h2 className="font-display text-xl font-bold text-[#F5F7F5]">AI Grammar Generator</h2>
+                <h2 className="font-display text-xl font-bold text-[#F7F5FA]">AI Grammar Generator</h2>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <input
                     type="text"
@@ -495,7 +495,7 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                         setGrammarOut
                       )
                     }
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#00E68A] px-5 py-2.5 text-sm font-semibold text-[#030604] hover:bg-[#19f59d] transition"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#A855F7] px-5 py-2.5 text-sm font-semibold text-[#05030A] hover:bg-[#C084FC] transition"
                   >
                     {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
                     <span>Generate Grammar Guide</span>
@@ -514,7 +514,7 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                           setGrammarOut
                         );
                       }}
-                      className="rounded-lg border border-white/10 bg-[#080D0A] px-3 py-1 text-xs text-[#929D96] hover:text-[#00E68A]"
+                      className="rounded-lg border border-white/10 bg-[#0A0812] px-3 py-1 text-xs text-[#9D96AA] hover:text-[#A855F7]"
                     >
                       {preset}
                     </button>
@@ -526,8 +526,8 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                 <div className="studio-card p-6 space-y-6">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                     <div>
-                      <h3 className="font-display text-xl font-bold text-[#F5F7F5]">{grammarOut.topic}</h3>
-                      <p className="text-xs text-[#00E68A]">{grammarOut.level} Explanation & Answer Key</p>
+                      <h3 className="font-display text-xl font-bold text-[#F7F5FA]">{grammarOut.topic}</h3>
+                      <p className="text-xs text-[#A855F7]">{grammarOut.level} Explanation & Answer Key</p>
                     </div>
                     <ExportToolbar
                       title={`Grammar Guide: ${grammarOut.topic}`}
@@ -558,16 +558,16 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                     />
                   </div>
 
-                  <p className="text-sm text-[#929D96]">{grammarOut.overview}</p>
+                  <p className="text-sm text-[#9D96AA]">{grammarOut.overview}</p>
 
                   <div className="grid gap-4 md:grid-cols-2">
                     {grammarOut.rules.map((r, i) => (
-                      <div key={i} className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-1.5">
-                        <div className="font-display text-sm font-semibold text-[#F5F7F5]">{r.title}</div>
-                        <div className="rounded-lg bg-[#0D1511] px-3 py-1.5 text-xs font-mono text-[#00E68A]">
+                      <div key={i} className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-1.5">
+                        <div className="font-display text-sm font-semibold text-[#F7F5FA]">{r.title}</div>
+                        <div className="rounded-lg bg-[#110D1C] px-3 py-1.5 text-xs font-mono text-[#A855F7]">
                           {r.formula}
                         </div>
-                        <p className="text-xs text-[#929D96]">{r.note}</p>
+                        <p className="text-xs text-[#9D96AA]">{r.note}</p>
                       </div>
                     ))}
                   </div>
@@ -575,7 +575,7 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                   {/* Comparison Table */}
                   <div className="overflow-x-auto rounded-2xl border border-white/10">
                     <table className="w-full text-left text-xs sm:text-sm">
-                      <thead className="bg-[#080D0A] text-[#00E68A]">
+                      <thead className="bg-[#0A0812] text-[#A855F7]">
                         <tr>
                           <th className="px-4 py-3">Aspect</th>
                           <th className="px-4 py-3">Form A</th>
@@ -585,9 +585,9 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                       <tbody className="divide-y divide-white/10">
                         {grammarOut.comparisonTable.map((row, idx) => (
                           <tr key={idx}>
-                            <td className="px-4 py-3 font-medium text-[#F5F7F5]">{row.aspect}</td>
-                            <td className="px-4 py-3 text-[#929D96]">{row.formA}</td>
-                            <td className="px-4 py-3 text-[#929D96]">{row.formB}</td>
+                            <td className="px-4 py-3 font-medium text-[#F7F5FA]">{row.aspect}</td>
+                            <td className="px-4 py-3 text-[#9D96AA]">{row.formA}</td>
+                            <td className="px-4 py-3 text-[#9D96AA]">{row.formB}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -596,27 +596,27 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
 
                   {/* Common Mistakes */}
                   <div className="space-y-2">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">Common Mistakes</div>
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">Common Mistakes</div>
                     {grammarOut.commonMistakes.map((m, idx) => (
-                      <div key={idx} className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 text-xs sm:text-sm space-y-1">
+                      <div key={idx} className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 text-xs sm:text-sm space-y-1">
                         <div className="text-rose-400 line-through">{m.incorrect}</div>
-                        <div className="text-[#00E68A] font-medium">{m.correct}</div>
-                        <div className="text-[#929D96]">{m.reason}</div>
+                        <div className="text-[#A855F7] font-medium">{m.correct}</div>
+                        <div className="text-[#9D96AA]">{m.reason}</div>
                       </div>
                     ))}
                   </div>
 
                   {/* Practice & Answer Key */}
                   <div className="space-y-2">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">
                       Practice Exercises & Answer Key
                     </div>
                     {grammarOut.exercises.map((ex, i) => (
-                      <div key={ex.id} className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-1">
-                        <div className="text-sm text-[#F5F7F5]">
+                      <div key={ex.id} className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-1">
+                        <div className="text-sm text-[#F7F5FA]">
                           {i + 1}. {ex.prompt}
                         </div>
-                        <div className="text-xs text-[#00E68A]">
+                        <div className="text-xs text-[#A855F7]">
                           Answer: <strong>{ex.answer}</strong> — {ex.explanation}
                         </div>
                       </div>
@@ -632,8 +632,8 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
             <div className="space-y-6">
               <div className="studio-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-display text-xl font-bold text-[#F5F7F5]">AI Worksheet Generator</h2>
-                  <p className="text-xs text-[#929D96]">
+                  <h2 className="font-display text-xl font-bold text-[#F7F5FA]">AI Worksheet Generator</h2>
+                  <p className="text-xs text-[#9D96AA]">
                     Uses Grade {personalization.grade}, {personalization.level}, {personalization.exerciseType}, and{" "}
                     {personalization.questionCount} questions from your personalization bar above.
                   </p>
@@ -644,7 +644,7 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                   onClick={() =>
                     runGenerator<WorksheetOutput>("worksheet", { ...personalization }, setWorksheetOut)
                   }
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#00E68A] px-5 py-2.5 text-sm font-semibold text-[#030604] hover:bg-[#19f59d] shrink-0"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#A855F7] px-5 py-2.5 text-sm font-semibold text-[#05030A] hover:bg-[#C084FC] shrink-0"
                 >
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
                   <span>Generate Worksheet</span>
@@ -655,8 +655,8 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                 <div className="studio-card p-6 space-y-5">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                     <div>
-                      <h3 className="font-display text-xl font-bold text-[#F5F7F5]">{worksheetOut.title}</h3>
-                      <p className="text-xs text-[#00E68A]">
+                      <h3 className="font-display text-xl font-bold text-[#F7F5FA]">{worksheetOut.title}</h3>
+                      <p className="text-xs text-[#A855F7]">
                         Grade {worksheetOut.grade} • {worksheetOut.level} • {worksheetOut.exerciseType}
                       </p>
                     </div>
@@ -685,23 +685,23 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                       ]}
                     />
                   </div>
-                  <p className="text-sm text-[#929D96]">{worksheetOut.instructions}</p>
+                  <p className="text-sm text-[#9D96AA]">{worksheetOut.instructions}</p>
                   <div className="space-y-3">
                     {worksheetOut.questions.map((q) => (
-                      <div key={q.id} className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-2">
-                        <div className="text-sm font-medium text-[#F5F7F5]">
+                      <div key={q.id} className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-2">
+                        <div className="text-sm font-medium text-[#F7F5FA]">
                           {q.number}. {q.prompt}
                         </div>
                         {q.options && (
-                          <div className="grid sm:grid-cols-2 gap-2 text-xs text-[#929D96]">
+                          <div className="grid sm:grid-cols-2 gap-2 text-xs text-[#9D96AA]">
                             {q.options.map((o, i) => (
-                              <div key={i} className="rounded-lg border border-white/10 bg-[#0D1511] px-3 py-1.5">
+                              <div key={i} className="rounded-lg border border-white/10 bg-[#110D1C] px-3 py-1.5">
                                 {String.fromCharCode(65 + i)}) {o}
                               </div>
                             ))}
                           </div>
                         )}
-                        <div className="text-xs text-[#00E68A] pt-1">
+                        <div className="text-xs text-[#A855F7] pt-1">
                           Key: <strong>{q.answer}</strong> ({q.explanation})
                         </div>
                       </div>
@@ -717,8 +717,8 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
             <div className="space-y-6">
               <div className="studio-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-display text-xl font-bold text-[#F5F7F5]">AI 3-Tier Differentiation</h2>
-                  <p className="text-xs text-[#929D96]">
+                  <h2 className="font-display text-xl font-bold text-[#F7F5FA]">AI 3-Tier Differentiation</h2>
+                  <p className="text-xs text-[#9D96AA]">
                     Creates Level 1 (Beginner), Level 2 (Intermediate), and Level 3 (Advanced) versions of the same topic.
                   </p>
                 </div>
@@ -732,7 +732,7 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                       setDiffOut
                     )
                   }
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#00E68A] px-5 py-2.5 text-sm font-semibold text-[#030604] hover:bg-[#19f59d]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#A855F7] px-5 py-2.5 text-sm font-semibold text-[#05030A] hover:bg-[#C084FC]"
                 >
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
                   <span>Generate 3 Tiers</span>
@@ -764,20 +764,20 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                     {diffOut.tiers.map((tier) => (
                       <div key={tier.tier} className="studio-card p-5 space-y-3">
                         <div className="flex items-center justify-between">
-                          <span className="font-display text-sm font-bold text-[#00E68A]">{tier.tier}</span>
-                          <span className="rounded-md border border-white/10 bg-[#080D0A] px-2 py-0.5 text-xs">
+                          <span className="font-display text-sm font-bold text-[#A855F7]">{tier.tier}</span>
+                          <span className="rounded-md border border-white/10 bg-[#0A0812] px-2 py-0.5 text-xs">
                             {tier.cefr}
                           </span>
                         </div>
-                        <div className="text-xs text-[#929D96]">{tier.focus}</div>
-                        <div className="rounded-xl bg-[#080D0A] border border-white/10 p-3 text-xs leading-relaxed text-[#F5F7F5]">
+                        <div className="text-xs text-[#9D96AA]">{tier.focus}</div>
+                        <div className="rounded-xl bg-[#0A0812] border border-white/10 p-3 text-xs leading-relaxed text-[#F7F5FA]">
                           {tier.passage}
                         </div>
                         <div className="space-y-2 pt-1">
                           {tier.tasks.map((tk, i) => (
                             <div key={i} className="text-xs space-y-0.5">
-                              <div className="text-[#F5F7F5]">{tk.prompt}</div>
-                              <div className="text-[#00E68A]">Answer: {tk.answer}</div>
+                              <div className="text-[#F7F5FA]">{tk.prompt}</div>
+                              <div className="text-[#A855F7]">Answer: {tk.answer}</div>
                             </div>
                           ))}
                         </div>
@@ -794,8 +794,8 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
             <div className="space-y-6">
               <div className="studio-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-display text-xl font-bold text-[#F5F7F5]">AI Test Generator</h2>
-                  <p className="text-xs text-[#929D96]">
+                  <h2 className="font-display text-xl font-bold text-[#F7F5FA]">AI Test Generator</h2>
+                  <p className="text-xs text-[#9D96AA]">
                     Builds multi-part tests (Multiple Choice, True/False, Gap-Fill, Short Answer) with scoring bands.
                   </p>
                 </div>
@@ -803,7 +803,7 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                   type="button"
                   disabled={loading}
                   onClick={() => runGenerator<TestOutput>("test", { ...personalization }, setTestOut)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#00E68A] px-5 py-2.5 text-sm font-semibold text-[#030604] hover:bg-[#19f59d]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#A855F7] px-5 py-2.5 text-sm font-semibold text-[#05030A] hover:bg-[#C084FC]"
                 >
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
                   <span>Generate Test</span>
@@ -814,8 +814,8 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                 <div className="studio-card p-6 space-y-5">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                     <div>
-                      <h3 className="font-display text-xl font-bold text-[#F5F7F5]">{testOut.title}</h3>
-                      <p className="text-xs text-[#00E68A]">
+                      <h3 className="font-display text-xl font-bold text-[#F7F5FA]">{testOut.title}</h3>
+                      <p className="text-xs text-[#A855F7]">
                         Grade {testOut.grade} • {testOut.level} • {testOut.totalPoints} pts • {testOut.duration}
                       </p>
                     </div>
@@ -841,25 +841,25 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
 
                   {testOut.sections.map((sec, idx) => (
                     <div key={idx} className="space-y-2.5">
-                      <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#00E68A]">
+                      <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#A855F7]">
                         <span>{sec.sectionTitle}</span>
                         <span>{sec.pointsPerItem} pts / item</span>
                       </div>
                       {sec.items.map((item, j) => (
-                        <div key={item.id} className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-1.5">
-                          <div className="text-sm text-[#F5F7F5]">
+                        <div key={item.id} className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-1.5">
+                          <div className="text-sm text-[#F7F5FA]">
                             {j + 1}. {item.prompt}
                           </div>
                           {item.options && (
-                            <div className="flex flex-wrap gap-2 text-xs text-[#929D96]">
+                            <div className="flex flex-wrap gap-2 text-xs text-[#9D96AA]">
                               {item.options.map((o) => (
-                                <span key={o} className="rounded-lg border border-white/10 bg-[#0D1511] px-2.5 py-1">
+                                <span key={o} className="rounded-lg border border-white/10 bg-[#110D1C] px-2.5 py-1">
                                   {o}
                                 </span>
                               ))}
                             </div>
                           )}
-                          <div className="text-xs text-[#00E68A]">
+                          <div className="text-xs text-[#A855F7]">
                             Answer: <strong>{item.answer}</strong> — {item.explanation}
                           </div>
                         </div>
@@ -867,15 +867,15 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                     </div>
                   ))}
 
-                  <div className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-2">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">Scoring System</div>
+                  <div className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-2">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">Scoring System</div>
                     <div className="grid sm:grid-cols-3 gap-3">
                       {testOut.scoringGuide.map((band) => (
-                        <div key={band.band} className="rounded-xl border border-white/10 bg-[#0D1511] p-3">
-                          <div className="font-display text-sm font-semibold text-[#F5F7F5]">
+                        <div key={band.band} className="rounded-xl border border-white/10 bg-[#110D1C] p-3">
+                          <div className="font-display text-sm font-semibold text-[#F7F5FA]">
                             {band.band} ({band.range})
                           </div>
-                          <div className="text-xs text-[#929D96] mt-1">{band.descriptor}</div>
+                          <div className="text-xs text-[#9D96AA] mt-1">{band.descriptor}</div>
                         </div>
                       ))}
                     </div>
@@ -890,8 +890,8 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
             <div className="space-y-6">
               <div className="studio-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-display text-xl font-bold text-[#F5F7F5]">AI Reading Generator</h2>
-                  <p className="text-xs text-[#929D96]">
+                  <h2 className="font-display text-xl font-bold text-[#F7F5FA]">AI Reading Generator</h2>
+                  <p className="text-xs text-[#9D96AA]">
                     Generates leveled reading passages, target vocabulary, comprehension checks, and discussion prompts.
                   </p>
                 </div>
@@ -899,7 +899,7 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                   type="button"
                   disabled={loading}
                   onClick={() => runGenerator<ReadingOutput>("reading", { ...personalization }, setReadingOut)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#00E68A] px-5 py-2.5 text-sm font-semibold text-[#030604] hover:bg-[#19f59d]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#A855F7] px-5 py-2.5 text-sm font-semibold text-[#05030A] hover:bg-[#C084FC]"
                 >
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
                   <span>Generate Reading Unit</span>
@@ -910,8 +910,8 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                 <div className="studio-card p-6 space-y-5">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                     <div>
-                      <h3 className="font-display text-xl font-bold text-[#F5F7F5]">{readingOut.title}</h3>
-                      <p className="text-xs text-[#00E68A]">
+                      <h3 className="font-display text-xl font-bold text-[#F7F5FA]">{readingOut.title}</h3>
+                      <p className="text-xs text-[#A855F7]">
                         Grade {readingOut.grade} • {readingOut.level} • {readingOut.wordCount} words
                       </p>
                     </div>
@@ -941,33 +941,33 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                     />
                   </div>
 
-                  <div className="rounded-2xl border border-white/10 bg-[#080D0A] p-5 text-sm leading-relaxed text-[#F5F7F5] whitespace-pre-line">
+                  <div className="rounded-2xl border border-white/10 bg-[#0A0812] p-5 text-sm leading-relaxed text-[#F7F5FA] whitespace-pre-line">
                     {readingOut.passage}
                   </div>
 
                   <div className="grid gap-3 sm:grid-cols-2">
                     {readingOut.vocabulary.map((v) => (
-                      <div key={v.word} className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-1">
+                      <div key={v.word} className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-1">
                         <div className="flex items-center justify-between">
-                          <span className="font-display text-sm font-semibold text-[#F5F7F5]">{v.word}</span>
-                          <span className="text-[11px] text-[#00E68A]">{v.partOfSpeech}</span>
+                          <span className="font-display text-sm font-semibold text-[#F7F5FA]">{v.word}</span>
+                          <span className="text-[11px] text-[#A855F7]">{v.partOfSpeech}</span>
                         </div>
-                        <p className="text-xs text-[#929D96]">{v.definition}</p>
-                        <p className="text-xs italic text-[#F5F7F5]/80">&ldquo;{v.example}&rdquo;</p>
+                        <p className="text-xs text-[#9D96AA]">{v.definition}</p>
+                        <p className="text-xs italic text-[#F7F5FA]/80">&ldquo;{v.example}&rdquo;</p>
                       </div>
                     ))}
                   </div>
 
                   <div className="space-y-2">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">
                       Comprehension & Answer Key
                     </div>
                     {readingOut.comprehensionQuestions.map((q, i) => (
-                      <div key={q.id} className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-1">
-                        <div className="text-sm text-[#F5F7F5]">
+                      <div key={q.id} className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-1">
+                        <div className="text-sm text-[#F7F5FA]">
                           {i + 1}. {q.question}
                         </div>
-                        <div className="text-xs text-[#00E68A]">
+                        <div className="text-xs text-[#A855F7]">
                           Answer: <strong>{q.answer}</strong> — {q.explanation}
                         </div>
                       </div>
@@ -982,7 +982,7 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
           {activeTab === "game" && (
             <div className="space-y-6">
               <div className="studio-card p-6 space-y-4">
-                <h2 className="font-display text-xl font-bold text-[#F5F7F5]">AI Classroom Game Generator</h2>
+                <h2 className="font-display text-xl font-bold text-[#F7F5FA]">AI Classroom Game Generator</h2>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <select
                     value={gameType}
@@ -1007,7 +1007,7 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                         setGameOut
                       );
                     }}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#00E68A] px-5 py-2.5 text-sm font-semibold text-[#030604] hover:bg-[#19f59d]"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#A855F7] px-5 py-2.5 text-sm font-semibold text-[#05030A] hover:bg-[#C084FC]"
                   >
                     {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Gamepad2 className="h-4 w-4" />}
                     <span>Generate Playable Game</span>
@@ -1019,8 +1019,8 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                 <div className="studio-card p-6 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                     <div>
-                      <h3 className="font-display text-xl font-bold text-[#F5F7F5]">{gameOut.title}</h3>
-                      <p className="text-xs text-[#929D96]">{gameOut.rules}</p>
+                      <h3 className="font-display text-xl font-bold text-[#F7F5FA]">{gameOut.title}</h3>
+                      <p className="text-xs text-[#9D96AA]">{gameOut.rules}</p>
                     </div>
                     <ExportToolbar
                       title={gameOut.title}
@@ -1043,11 +1043,11 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                       const picked = gameAnswers[item.id];
                       const correct = picked === item.answer;
                       return (
-                        <div key={item.id} className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-3">
-                          <div className="text-sm font-medium text-[#F5F7F5]">
+                        <div key={item.id} className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-3">
+                          <div className="text-sm font-medium text-[#F7F5FA]">
                             Round {idx + 1}: {item.prompt}
                           </div>
-                          {item.hint && <div className="text-xs text-[#929D96]">Hint: {item.hint}</div>}
+                          {item.hint && <div className="text-xs text-[#9D96AA]">Hint: {item.hint}</div>}
                           {item.options && (
                             <div className="grid sm:grid-cols-2 gap-2">
                               {item.options.map((opt) => (
@@ -1058,9 +1058,9 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                                   className={`rounded-xl border px-3 py-2 text-left text-xs transition ${
                                     picked === opt
                                       ? opt === item.answer
-                                        ? "border-[#00E68A] bg-[#00E68A]/15 text-[#00E68A]"
+                                        ? "border-[#A855F7] bg-[#A855F7]/15 text-[#A855F7]"
                                         : "border-rose-400/50 bg-rose-500/10 text-rose-300"
-                                      : "border-white/10 bg-[#0D1511] text-[#929D96] hover:text-[#F5F7F5]"
+                                      : "border-white/10 bg-[#110D1C] text-[#9D96AA] hover:text-[#F7F5FA]"
                                   }`}
                                 >
                                   {opt}
@@ -1069,7 +1069,7 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                             </div>
                           )}
                           {picked && (
-                            <div className={`text-xs ${correct ? "text-[#00E68A]" : "text-amber-300"}`}>
+                            <div className={`text-xs ${correct ? "text-[#A855F7]" : "text-amber-300"}`}>
                               {correct ? "Correct! " : `Correct answer: ${item.answer}. `}
                               {item.explanation}
                             </div>
@@ -1088,8 +1088,8 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
             <div className="space-y-6">
               <div className="studio-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-display text-xl font-bold text-[#F5F7F5]">AI Assessment & Rubric Builder</h2>
-                  <p className="text-xs text-[#929D96]">
+                  <h2 className="font-display text-xl font-bold text-[#F7F5FA]">AI Assessment & Rubric Builder</h2>
+                  <p className="text-xs text-[#9D96AA]">
                     Generates analytic criteria, CEFR descriptors, and student evaluation templates.
                   </p>
                 </div>
@@ -1099,7 +1099,7 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                   onClick={() =>
                     runGenerator<AssessmentOutput>("assessment", { ...personalization }, setAssessmentOut)
                   }
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#00E68A] px-5 py-2.5 text-sm font-semibold text-[#030604] hover:bg-[#19f59d]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#A855F7] px-5 py-2.5 text-sm font-semibold text-[#05030A] hover:bg-[#C084FC]"
                 >
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
                   <span>Generate Rubric</span>
@@ -1110,8 +1110,8 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                 <div className="studio-card p-6 space-y-5">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                     <div>
-                      <h3 className="font-display text-xl font-bold text-[#F5F7F5]">{assessmentOut.title}</h3>
-                      <p className="text-xs text-[#00E68A]">
+                      <h3 className="font-display text-xl font-bold text-[#F7F5FA]">{assessmentOut.title}</h3>
+                      <p className="text-xs text-[#A855F7]">
                         Grade {assessmentOut.grade} • {assessmentOut.level}
                       </p>
                     </div>
@@ -1139,7 +1139,7 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
 
                   <div className="overflow-x-auto rounded-2xl border border-white/10">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-[#080D0A] text-[#00E68A]">
+                      <thead className="bg-[#0A0812] text-[#A855F7]">
                         <tr>
                           <th className="px-4 py-3">Criterion</th>
                           <th className="px-4 py-3">Excellent</th>
@@ -1151,14 +1151,14 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                       <tbody className="divide-y divide-white/10">
                         {assessmentOut.criteria.map((c) => (
                           <tr key={c.criterion}>
-                            <td className="px-4 py-3 font-semibold text-[#F5F7F5]">
+                            <td className="px-4 py-3 font-semibold text-[#F7F5FA]">
                               {c.criterion}
-                              <div className="text-[11px] text-[#00E68A]">{c.weight}</div>
+                              <div className="text-[11px] text-[#A855F7]">{c.weight}</div>
                             </td>
-                            <td className="px-4 py-3 text-[#929D96]">{c.descriptors.excellent}</td>
-                            <td className="px-4 py-3 text-[#929D96]">{c.descriptors.proficient}</td>
-                            <td className="px-4 py-3 text-[#929D96]">{c.descriptors.developing}</td>
-                            <td className="px-4 py-3 text-[#929D96]">{c.descriptors.beginning}</td>
+                            <td className="px-4 py-3 text-[#9D96AA]">{c.descriptors.excellent}</td>
+                            <td className="px-4 py-3 text-[#9D96AA]">{c.descriptors.proficient}</td>
+                            <td className="px-4 py-3 text-[#9D96AA]">{c.descriptors.developing}</td>
+                            <td className="px-4 py-3 text-[#9D96AA]">{c.descriptors.beginning}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -1174,12 +1174,12 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
             <div className="studio-card p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="font-display text-xl font-bold text-[#F5F7F5]">Saved Teaching Resources</h2>
-                  <p className="text-xs text-[#929D96]">Manage materials saved across your sessions.</p>
+                  <h2 className="font-display text-xl font-bold text-[#F7F5FA]">Saved Teaching Resources</h2>
+                  <p className="text-xs text-[#9D96AA]">Manage materials saved across your sessions.</p>
                 </div>
                 <Link
                   href="/resources"
-                  className="rounded-xl border border-[#00E68A]/35 bg-[#00E68A]/10 px-4 py-2 text-xs font-semibold text-[#00E68A]"
+                  className="rounded-xl border border-[#A855F7]/35 bg-[#A855F7]/10 px-4 py-2 text-xs font-semibold text-[#A855F7]"
                 >
                   Open Resources Page
                 </Link>
@@ -1188,19 +1188,19 @@ export function TeacherWorkspaceView({ initialTab = "overview" }: { initialTab?:
                 {savedMaterials.map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#080D0A] p-4"
+                    className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#0A0812] p-4"
                   >
                     <div>
-                      <div className="font-display text-sm font-semibold text-[#F5F7F5]">{item.title}</div>
-                      <div className="text-xs text-[#929D96] mt-0.5">{item.summary}</div>
-                      <div className="text-[11px] text-[#00E68A] mt-1">
+                      <div className="font-display text-sm font-semibold text-[#F7F5FA]">{item.title}</div>
+                      <div className="text-xs text-[#9D96AA] mt-0.5">{item.summary}</div>
+                      <div className="text-[11px] text-[#A855F7] mt-1">
                         Grade {item.grade} • {item.level} • {item.createdAt}
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={() => deleteMaterial(item.id)}
-                      className="rounded-xl border border-white/10 p-2 text-[#929D96] hover:text-rose-400 hover:border-rose-400/40 transition"
+                      className="rounded-xl border border-white/10 p-2 text-[#9D96AA] hover:text-rose-400 hover:border-rose-400/40 transition"
                       aria-label="Delete material"
                     >
                       <Trash2 className="h-4 w-4" />

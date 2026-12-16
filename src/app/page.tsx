@@ -57,34 +57,34 @@ export default function LandingPage() {
             transition={{ duration: 0.55 }}
             className="lg:col-span-6 space-y-6"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#00E68A]/30 bg-[#0D1511]/90 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#00E68A]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#00E68A]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#A855F7]/30 bg-[#110D1C]/90 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A855F7]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#A855F7]" />
               <span>{copy.hero.badge}</span>
             </div>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.06] text-[#F5F7F5]">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.06] text-[#F7F5FA]">
               {copy.hero.headlineLine1}
               <br />
-              <span className="text-[#00E68A]">{copy.hero.headlineLine2}</span>
+              <span className="text-[#A855F7]">{copy.hero.headlineLine2}</span>
               <br />
               {copy.hero.headlineLine3}
             </h1>
 
-            <p className="max-w-xl text-base sm:text-lg leading-relaxed text-[#929D96]">
+            <p className="max-w-xl text-base sm:text-lg leading-relaxed text-[#9D96AA]">
               {copy.hero.subtext}
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <Link
                 href="/living-textbook"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#00E68A] px-6 py-3.5 text-sm font-semibold text-[#030604] transition hover:bg-[#19f59d] shadow-emerald"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#A855F7] px-6 py-3.5 text-sm font-semibold text-[#05030A] transition hover:bg-[#C084FC] shadow-purple"
               >
                 <span>{copy.hero.primaryCta}</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/tools"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#0D1511] px-6 py-3.5 text-sm font-semibold text-[#F5F7F5] transition hover:border-[#00E68A]/45 hover:text-[#00E68A]"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#110D1C] px-6 py-3.5 text-sm font-semibold text-[#F7F5FA] transition hover:border-[#A855F7]/45 hover:text-[#A855F7]"
               >
                 <span>{copy.hero.secondaryCta}</span>
               </Link>
@@ -92,16 +92,16 @@ export default function LandingPage() {
 
             <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
               <div>
-                <div className="font-display text-2xl font-bold text-[#F5F7F5]">5–11</div>
-                <div className="text-xs text-[#929D96]">School Grades</div>
+                <div className="font-display text-2xl font-bold text-[#F7F5FA]">5–11</div>
+                <div className="text-xs text-[#9D96AA]">School Grades</div>
               </div>
               <div>
-                <div className="font-display text-2xl font-bold text-[#00E68A]">A1–B2</div>
-                <div className="text-xs text-[#929D96]">CEFR Levels</div>
+                <div className="font-display text-2xl font-bold text-[#A855F7]">A1–B2</div>
+                <div className="text-xs text-[#9D96AA]">CEFR Levels</div>
               </div>
               <div>
-                <div className="font-display text-2xl font-bold text-[#F5F7F5]">EN / ҚАЗ</div>
-                <div className="text-xs text-[#929D96]">Bilingual Support</div>
+                <div className="font-display text-2xl font-bold text-[#F7F5FA]">EN / ҚАЗ</div>
+                <div className="text-xs text-[#9D96AA]">Bilingual Support</div>
               </div>
             </div>
           </motion.div>
@@ -113,17 +113,17 @@ export default function LandingPage() {
       </section>
 
       {/* 1. PLATFORM INTRODUCTION */}
-      <section className="border-t border-white/10 bg-[#080D0A]/75 py-20">
+      <section className="border-t border-white/10 bg-[#0A0812]/75 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div {...fadeUp} className="max-w-3xl space-y-3 mb-12">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#00E68A]">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A855F7]">
               {copy.sections.introTag}
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#F5F7F5]">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#F7F5FA]">
               {copy.sections.introTitle}
             </h2>
-            <p className="text-[#929D96] text-base leading-relaxed">
-              English AI Hub unites curriculum authoring, adaptive student practice, and live textbook transformation inside one calm, obsidian-and-emerald interface.
+            <p className="text-[#9D96AA] text-base leading-relaxed">
+              English AI Hub unites curriculum authoring, adaptive student practice, and live textbook transformation inside one calm, obsidian-and-violet interface.
             </p>
           </motion.div>
 
@@ -146,11 +146,11 @@ export default function LandingPage() {
               },
             ].map((item) => (
               <motion.div key={item.title} {...fadeUp} className="studio-card p-6 space-y-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#00E68A]/30 bg-[#00E68A]/10 text-[#00E68A]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#A855F7]/30 bg-[#A855F7]/10 text-[#A855F7]">
                   <item.icon className="h-5 w-5" />
                 </div>
-                <h3 className="font-display text-lg font-semibold text-[#F5F7F5]">{item.title}</h3>
-                <p className="text-sm text-[#929D96] leading-relaxed">{item.desc}</p>
+                <h3 className="font-display text-lg font-semibold text-[#F7F5FA]">{item.title}</h3>
+                <p className="text-sm text-[#9D96AA] leading-relaxed">{item.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -163,17 +163,17 @@ export default function LandingPage() {
           {/* For Teachers */}
           <motion.div {...fadeUp} className="studio-card p-8 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#00E68A]">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#A855F7]">
                 <GraduationCap className="h-4 w-4" />
                 <span>{copy.sections.teachersTag}</span>
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F5F7F5]">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F7F5FA]">
                 {copy.sections.teachersTitle}
               </h2>
-              <p className="text-sm sm:text-base text-[#929D96] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#9D96AA] leading-relaxed">
                 Design full lesson plans, three-level differentiated readings, grammar tables, summative tests, classroom games, and analytic rubrics in one focused studio.
               </p>
-              <ul className="grid grid-cols-2 gap-2.5 pt-2 text-sm text-[#F5F7F5]">
+              <ul className="grid grid-cols-2 gap-2.5 pt-2 text-sm text-[#F7F5FA]">
                 {[
                   "AI Lesson Planner",
                   "3-Level Differentiation",
@@ -181,7 +181,7 @@ export default function LandingPage() {
                   "PDF & DOCX Export",
                 ].map((f) => (
                   <li key={f} className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#00E68A] shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 text-[#A855F7] shrink-0" />
                     <span>{f}</span>
                   </li>
                 ))}
@@ -190,7 +190,7 @@ export default function LandingPage() {
             <div>
               <Link
                 href="/teacher"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#00E68A] px-5 py-3 text-sm font-semibold text-[#030604] hover:bg-[#19f59d] transition"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#A855F7] px-5 py-3 text-sm font-semibold text-[#05030A] hover:bg-[#C084FC] transition"
               >
                 <span>Open Teacher Workspace</span>
                 <ArrowRight className="h-4 w-4" />
@@ -201,17 +201,17 @@ export default function LandingPage() {
           {/* For Students */}
           <motion.div {...fadeUp} className="studio-card p-8 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#00E68A]">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#A855F7]">
                 <Users className="h-4 w-4" />
                 <span>{copy.sections.studentsTag}</span>
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F5F7F5]">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F7F5FA]">
                 {copy.sections.studentsTitle}
               </h2>
-              <p className="text-sm sm:text-base text-[#929D96] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#9D96AA] leading-relaxed">
                 Converse with an AI Speaking Partner, practice Writing with instant feedback, review Vocabulary flashcards, listen to audio briefings, and track every milestone.
               </p>
-              <ul className="grid grid-cols-2 gap-2.5 pt-2 text-sm text-[#F5F7F5]">
+              <ul className="grid grid-cols-2 gap-2.5 pt-2 text-sm text-[#F7F5FA]">
                 {[
                   "AI Speaking Partner",
                   "AI Writing Assistant",
@@ -219,7 +219,7 @@ export default function LandingPage() {
                   "Skill Progress Analytics",
                 ].map((f) => (
                   <li key={f} className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#00E68A] shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 text-[#A855F7] shrink-0" />
                     <span>{f}</span>
                   </li>
                 ))}
@@ -228,7 +228,7 @@ export default function LandingPage() {
             <div>
               <Link
                 href="/student"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#00E68A]/40 bg-[#0D1511] px-5 py-3 text-sm font-semibold text-[#00E68A] hover:bg-[#00E68A]/10 transition"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#A855F7]/40 bg-[#110D1C] px-5 py-3 text-sm font-semibold text-[#A855F7] hover:bg-[#A855F7]/10 transition"
               >
                 <span>Open Student Space</span>
                 <ArrowRight className="h-4 w-4" />
@@ -239,22 +239,22 @@ export default function LandingPage() {
       </section>
 
       {/* 4. SIGNATURE FEATURE — AI LIVING TEXTBOOK */}
-      <section className="border-y border-white/10 bg-[#080D0A]/85 py-20">
+      <section className="border-y border-white/10 bg-[#0A0812]/85 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
             {...fadeUp}
-            className="rounded-[20px] border border-[#00E68A]/30 bg-gradient-to-br from-[#0D1511] via-[#080D0A] to-[#030604] p-8 sm:p-10 shadow-emerald"
+            className="rounded-[20px] border border-[#A855F7]/30 bg-gradient-to-br from-[#110D1C] via-[#0A0812] to-[#05030A] p-8 sm:p-10 shadow-purple"
           >
             <div className="grid gap-10 lg:grid-cols-12 items-center">
               <div className="lg:col-span-7 space-y-5">
-                <span className="inline-flex items-center gap-2 rounded-full emerald-pill px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em]">
+                <span className="inline-flex items-center gap-2 rounded-full purple-pill px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em]">
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>{copy.sections.textbookTag}</span>
                 </span>
-                <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#F5F7F5]">
+                <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#F7F5FA]">
                   {copy.sections.textbookTitle}
                 </h2>
-                <p className="text-base text-[#929D96] leading-relaxed">
+                <p className="text-base text-[#9D96AA] leading-relaxed">
                   Drop a textbook photo, PDF page, reading passage, or topic. English AI Hub extracts the main theme, key vocabulary with Kazakh equivalents, grammar structures, three reading levels, speaking prompts, interactive exercises, games, and spoken audio.
                 </p>
                 <div className="flex flex-wrap gap-2 pt-1">
@@ -262,7 +262,7 @@ export default function LandingPage() {
                     (tab) => (
                       <span
                         key={tab}
-                        className="rounded-xl border border-white/10 bg-[#030604] px-3 py-1.5 text-xs font-medium text-[#F5F7F5]"
+                        className="rounded-xl border border-white/10 bg-[#05030A] px-3 py-1.5 text-xs font-medium text-[#F7F5FA]"
                       >
                         {tab}
                       </span>
@@ -272,7 +272,7 @@ export default function LandingPage() {
                 <div className="pt-2">
                   <Link
                     href="/living-textbook"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#00E68A] px-6 py-3.5 text-sm font-semibold text-[#030604] hover:bg-[#19f59d] transition shadow-emerald-sm"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#A855F7] px-6 py-3.5 text-sm font-semibold text-[#05030A] hover:bg-[#C084FC] transition shadow-purple-sm"
                   >
                     <Upload className="h-4 w-4" />
                     <span>Launch AI Living Textbook</span>
@@ -288,12 +288,12 @@ export default function LandingPage() {
                 ].map((s) => (
                   <div
                     key={s.step}
-                    className="flex items-start gap-4 rounded-2xl border border-white/10 bg-[#030604]/80 p-4"
+                    className="flex items-start gap-4 rounded-2xl border border-white/10 bg-[#05030A]/80 p-4"
                   >
-                    <span className="font-display text-sm font-bold text-[#00E68A] pt-0.5">{s.step}</span>
+                    <span className="font-display text-sm font-bold text-[#A855F7] pt-0.5">{s.step}</span>
                     <div>
-                      <div className="font-display text-sm font-semibold text-[#F5F7F5]">{s.title}</div>
-                      <div className="text-xs text-[#929D96] mt-0.5">{s.desc}</div>
+                      <div className="font-display text-sm font-semibold text-[#F7F5FA]">{s.title}</div>
+                      <div className="text-xs text-[#9D96AA] mt-0.5">{s.desc}</div>
                     </div>
                   </div>
                 ))}
@@ -308,16 +308,16 @@ export default function LandingPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div {...fadeUp} className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div className="space-y-2 max-w-2xl">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#00E68A]">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A855F7]">
                 {copy.sections.toolsTag}
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#F5F7F5]">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#F7F5FA]">
                 {copy.sections.toolsTitle}
               </h2>
             </div>
             <Link
               href="/tools"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#00E68A] hover:underline"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#A855F7] hover:underline"
             >
               <span>Explore All AI Tools</span>
               <ArrowRight className="h-4 w-4" />
@@ -327,11 +327,11 @@ export default function LandingPage() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {aiToolsShowcase.map((tool) => (
               <motion.div key={tool.title} {...fadeUp} className="studio-card p-6 space-y-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#080D0A] text-[#00E68A]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#0A0812] text-[#A855F7]">
                   <tool.icon className="h-5 w-5" />
                 </div>
-                <h3 className="font-display text-base font-semibold text-[#F5F7F5]">{tool.title}</h3>
-                <p className="text-sm text-[#929D96] leading-relaxed">{tool.desc}</p>
+                <h3 className="font-display text-base font-semibold text-[#F7F5FA]">{tool.title}</h3>
+                <p className="text-sm text-[#9D96AA] leading-relaxed">{tool.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -339,13 +339,13 @@ export default function LandingPage() {
       </section>
 
       {/* 6. HOW IT WORKS */}
-      <section className="border-t border-white/10 bg-[#080D0A]/75 py-20">
+      <section className="border-t border-white/10 bg-[#0A0812]/75 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div {...fadeUp} className="max-w-2xl space-y-2 mb-12">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#00E68A]">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A855F7]">
               {copy.sections.howTag}
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#F5F7F5]">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#F7F5FA]">
               {copy.sections.howTitle}
             </h2>
           </motion.div>
@@ -369,9 +369,9 @@ export default function LandingPage() {
               },
             ].map((step) => (
               <motion.div key={step.num} {...fadeUp} className="studio-card p-6 space-y-3">
-                <span className="font-display text-2xl font-bold text-[#00E68A]">{step.num}</span>
-                <h3 className="font-display text-lg font-semibold text-[#F5F7F5]">{step.title}</h3>
-                <p className="text-sm text-[#929D96] leading-relaxed">{step.desc}</p>
+                <span className="font-display text-2xl font-bold text-[#A855F7]">{step.num}</span>
+                <h3 className="font-display text-lg font-semibold text-[#F7F5FA]">{step.title}</h3>
+                <p className="text-sm text-[#9D96AA] leading-relaxed">{step.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -382,10 +382,10 @@ export default function LandingPage() {
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div {...fadeUp} className="max-w-2xl space-y-2 mb-12">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#00E68A]">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A855F7]">
               {copy.sections.whyTag}
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#F5F7F5]">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#F7F5FA]">
               {copy.sections.whyTitle}
             </h2>
           </motion.div>
@@ -398,9 +398,9 @@ export default function LandingPage() {
               { title: "Built for Seminars", desc: "One-click sample textbook scans and live grading ready for classroom demos.", icon: Zap },
             ].map((card) => (
               <motion.div key={card.title} {...fadeUp} className="studio-card p-6 space-y-3">
-                <card.icon className="h-5 w-5 text-[#00E68A]" />
-                <h3 className="font-display text-base font-semibold text-[#F5F7F5]">{card.title}</h3>
-                <p className="text-sm text-[#929D96]">{card.desc}</p>
+                <card.icon className="h-5 w-5 text-[#A855F7]" />
+                <h3 className="font-display text-base font-semibold text-[#F7F5FA]">{card.title}</h3>
+                <p className="text-sm text-[#9D96AA]">{card.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -408,25 +408,25 @@ export default function LandingPage() {
       </section>
 
       {/* 8. FINAL CTA */}
-      <section className="border-t border-white/10 bg-[#080D0A]/90 py-20">
+      <section className="border-t border-white/10 bg-[#0A0812]/90 py-20">
         <div className="mx-auto max-w-4xl px-4 text-center space-y-6">
-          <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#F5F7F5]">
+          <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#F7F5FA]">
             {copy.sections.ctaTitle}
           </h2>
-          <p className="text-base sm:text-lg text-[#929D96] max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-[#9D96AA] max-w-2xl mx-auto">
             {copy.sections.ctaSub}
           </p>
           <div className="flex flex-wrap justify-center gap-4 pt-2">
             <Link
               href="/living-textbook"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#00E68A] px-7 py-3.5 text-sm font-semibold text-[#030604] hover:bg-[#19f59d] transition shadow-emerald"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#A855F7] px-7 py-3.5 text-sm font-semibold text-[#05030A] hover:bg-[#C084FC] transition shadow-purple"
             >
               <span>Try AI Living Textbook</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/teacher"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#0D1511] px-7 py-3.5 text-sm font-semibold text-[#F5F7F5] hover:border-[#00E68A]/45 transition"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#110D1C] px-7 py-3.5 text-sm font-semibold text-[#F7F5FA] hover:border-[#A855F7]/45 transition"
             >
               <span>Enter Teacher Workspace</span>
             </Link>

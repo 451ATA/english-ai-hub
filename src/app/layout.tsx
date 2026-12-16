@@ -27,7 +27,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-[#030604] text-[#F5F7F5] antialiased selection:bg-[#00E68A]/30 selection:text-[#F5F7F5]">
+      <body className="min-h-screen bg-[#05030A] text-[#F7F5FA] antialiased selection:bg-[#A855F7]/30 selection:text-[#F7F5FA]">
         <HubProvider>
           <GeometricBackdrop />
           <div className="relative z-10 flex min-h-screen flex-col">

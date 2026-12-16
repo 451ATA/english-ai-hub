@@ -36,17 +36,17 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#030604]/85 backdrop-blur-xl no-print">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#05030A]/85 backdrop-blur-xl no-print">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#00E68A]/40 bg-[#0D1511] shadow-emerald-sm transition group-hover:border-[#00E68A]">
-            <Sparkles className="h-4 w-4 text-[#00E68A]" />
+          <div className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#A855F7]/40 bg-[#110D1C] shadow-purple-sm transition group-hover:border-[#A855F7]">
+            <Sparkles className="h-4 w-4 text-[#A855F7]" />
           </div>
           <div className="flex flex-col">
-            <span className="font-display text-sm font-semibold tracking-tight text-[#F5F7F5]">
+            <span className="font-display text-sm font-semibold tracking-tight text-[#F7F5FA]">
               {copy.brand}
             </span>
-            <span className="text-[10px] uppercase tracking-[0.18em] text-[#929D96]">
+            <span className="text-[10px] uppercase tracking-[0.18em] text-[#9D96AA]">
               {copy.brandSub}
             </span>
           </div>
@@ -61,10 +61,10 @@ export function Navbar() {
                 href={item.href}
                 className={`px-3.5 py-2 rounded-xl text-sm font-medium transition ${
                   active
-                    ? "bg-[#00E68A]/12 text-[#00E68A] border border-[#00E68A]/30"
+                    ? "bg-[#A855F7]/12 text-[#A855F7] border border-[#A855F7]/30"
                     : item.highlight
-                    ? "text-[#F5F7F5] hover:text-[#00E68A] hover:bg-white/[0.04]"
-                    : "text-[#929D96] hover:text-[#F5F7F5] hover:bg-white/[0.04]"
+                    ? "text-[#F7F5FA] hover:text-[#A855F7] hover:bg-white/[0.04]"
+                    : "text-[#9D96AA] hover:text-[#F7F5FA] hover:bg-white/[0.04]"
                 }`}
               >
                 {item.label}
@@ -77,11 +77,11 @@ export function Navbar() {
           <Link
             href="/settings"
             title={aiMode === "live" ? copy.common.liveBadge : copy.common.demoBadge}
-            className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#080D0A] px-2.5 py-1.5 text-[11px] font-medium text-[#929D96] hover:border-[#00E68A]/30 hover:text-[#F5F7F5] transition"
+            className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0A0812] px-2.5 py-1.5 text-[11px] font-medium text-[#9D96AA] hover:border-[#A855F7]/30 hover:text-[#F7F5FA] transition"
           >
             <span
               className={`h-1.5 w-1.5 rounded-full ${
-                aiMode === "live" ? "bg-[#00E68A] animate-pulse" : "bg-[#087A49]"
+                aiMode === "live" ? "bg-[#A855F7] animate-pulse" : "bg-[#7E22CE]"
               }`}
             />
             <span>{aiMode === "live" ? "Live AI" : "Demo"}</span>
@@ -89,21 +89,21 @@ export function Navbar() {
 
           <Link
             href="/tools"
-            className="p-2 rounded-xl border border-white/10 bg-[#080D0A] text-[#929D96] hover:text-[#00E68A] hover:border-[#00E68A]/30 transition"
+            className="p-2 rounded-xl border border-white/10 bg-[#0A0812] text-[#9D96AA] hover:text-[#A855F7] hover:border-[#A855F7]/30 transition"
             title={copy.nav.tools}
           >
             <Cpu className="h-4 w-4" />
           </Link>
           <Link
             href="/progress"
-            className="p-2 rounded-xl border border-white/10 bg-[#080D0A] text-[#929D96] hover:text-[#00E68A] hover:border-[#00E68A]/30 transition"
+            className="p-2 rounded-xl border border-white/10 bg-[#0A0812] text-[#9D96AA] hover:text-[#A855F7] hover:border-[#A855F7]/30 transition"
             title={copy.nav.progress}
           >
             <BarChart3 className="h-4 w-4" />
           </Link>
           <Link
             href="/settings"
-            className="p-2 rounded-xl border border-white/10 bg-[#080D0A] text-[#929D96] hover:text-[#00E68A] hover:border-[#00E68A]/30 transition"
+            className="p-2 rounded-xl border border-white/10 bg-[#0A0812] text-[#9D96AA] hover:text-[#A855F7] hover:border-[#A855F7]/30 transition"
             title={copy.nav.settings}
           >
             <Settings className="h-4 w-4" />
@@ -112,15 +112,15 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setLanguage(language === "en" ? "kz" : "en")}
-            className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#080D0A] px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#F5F7F5] hover:border-[#00E68A]/40 transition"
+            className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0A0812] px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#F7F5FA] hover:border-[#A855F7]/40 transition"
           >
-            <Globe className="h-3.5 w-3.5 text-[#00E68A]" />
+            <Globe className="h-3.5 w-3.5 text-[#A855F7]" />
             <span>{language === "en" ? "EN" : "ҚАЗ"}</span>
           </button>
 
           <Link
             href="/living-textbook"
-            className="rounded-xl bg-[#00E68A] px-4 py-2 text-sm font-semibold text-[#030604] transition hover:bg-[#19f59d] shadow-emerald-sm"
+            className="rounded-xl bg-[#A855F7] px-4 py-2 text-sm font-semibold text-[#05030A] transition hover:bg-[#C084FC] shadow-purple-sm"
           >
             {copy.nav.getStarted}
           </Link>
@@ -130,16 +130,16 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setLanguage(language === "en" ? "kz" : "en")}
-            className="flex items-center gap-1 rounded-xl border border-white/10 bg-[#080D0A] px-2.5 py-1.5 text-xs font-semibold text-[#F5F7F5]"
+            className="flex items-center gap-1 rounded-xl border border-white/10 bg-[#0A0812] px-2.5 py-1.5 text-xs font-semibold text-[#F7F5FA]"
           >
-            <Globe className="h-3.5 w-3.5 text-[#00E68A]" />
+            <Globe className="h-3.5 w-3.5 text-[#A855F7]" />
             <span>{language === "en" ? "EN" : "ҚАЗ"}</span>
           </button>
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle Menu"
-            className="rounded-xl border border-white/10 bg-[#0D1511] p-2 text-[#F5F7F5]"
+            className="rounded-xl border border-white/10 bg-[#110D1C] p-2 text-[#F7F5FA]"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -147,7 +147,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-white/10 bg-[#080D0A] px-4 py-4 space-y-2">
+        <div className="lg:hidden border-t border-white/10 bg-[#0A0812] px-4 py-4 space-y-2">
           {primaryLinks.map((item) => (
             <Link
               key={item.href}
@@ -155,8 +155,8 @@ export function Navbar() {
               onClick={() => setMobileOpen(false)}
               className={`block rounded-xl px-3.5 py-2.5 text-sm font-medium ${
                 isActive(item.href)
-                  ? "bg-[#00E68A]/12 text-[#00E68A] border border-[#00E68A]/30"
-                  : "text-[#F5F7F5] hover:bg-white/5"
+                  ? "bg-[#A855F7]/12 text-[#A855F7] border border-[#A855F7]/30"
+                  : "text-[#F7F5FA] hover:bg-white/5"
               }`}
             >
               {item.label}
@@ -166,21 +166,21 @@ export function Navbar() {
             <Link
               href="/tools"
               onClick={() => setMobileOpen(false)}
-              className="rounded-xl border border-white/10 bg-[#0D1511] px-3 py-2 text-center text-xs text-[#929D96]"
+              className="rounded-xl border border-white/10 bg-[#110D1C] px-3 py-2 text-center text-xs text-[#9D96AA]"
             >
               {copy.nav.tools}
             </Link>
             <Link
               href="/progress"
               onClick={() => setMobileOpen(false)}
-              className="rounded-xl border border-white/10 bg-[#0D1511] px-3 py-2 text-center text-xs text-[#929D96]"
+              className="rounded-xl border border-white/10 bg-[#110D1C] px-3 py-2 text-center text-xs text-[#9D96AA]"
             >
               {copy.nav.progress}
             </Link>
             <Link
               href="/settings"
               onClick={() => setMobileOpen(false)}
-              className="rounded-xl border border-white/10 bg-[#0D1511] px-3 py-2 text-center text-xs text-[#929D96]"
+              className="rounded-xl border border-white/10 bg-[#110D1C] px-3 py-2 text-center text-xs text-[#9D96AA]"
             >
               {copy.nav.settings}
             </Link>
@@ -188,7 +188,7 @@ export function Navbar() {
           <Link
             href="/living-textbook"
             onClick={() => setMobileOpen(false)}
-            className="mt-2 block w-full rounded-xl bg-[#00E68A] px-4 py-2.5 text-center text-sm font-semibold text-[#030604]"
+            className="mt-2 block w-full rounded-xl bg-[#A855F7] px-4 py-2.5 text-center text-sm font-semibold text-[#05030A]"
           >
             {copy.nav.getStarted}
           </Link>

@@ -23,7 +23,7 @@ export function exportToPdf(title: string, subtitle: string, sections: ExportSec
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(18);
-  doc.setTextColor(8, 122, 73);
+  doc.setTextColor(126, 34, 206);
   const titleLines = doc.splitTextToSize(title, maxWidth);
   doc.text(titleLines, margin, y);
   y += titleLines.length * 22 + 4;
@@ -74,7 +74,7 @@ export async function exportToDocx(title: string, subtitle: string, sections: Ex
         new TextRun({
           text: `English AI Hub — ${subtitle}`,
           italics: true,
-          color: "087A49",
+          color: "7E22CE",
           size: 20,
         }),
       ],

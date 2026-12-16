@@ -321,24 +321,24 @@ export function StudentWorkspaceView() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#00E68A]">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A855F7]">
             STUDENT LEARNING SPACE
           </span>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#F5F7F5] mt-1">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#F7F5FA] mt-1">
             Personal English Practice Studio
           </h1>
         </div>
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 rounded-xl border border-[#00E68A]/30 bg-[#0D1511] px-3.5 py-2 text-xs">
-            <Flame className="h-4 w-4 text-[#00E68A]" />
+          <div className="flex items-center gap-2 rounded-xl border border-[#A855F7]/30 bg-[#110D1C] px-3.5 py-2 text-xs">
+            <Flame className="h-4 w-4 text-[#A855F7]" />
             <span>
-              <strong className="text-[#F5F7F5]">{progress.streakDays}-Day</strong>{" "}
-              <span className="text-[#929D96]">Streak</span>
+              <strong className="text-[#F7F5FA]">{progress.streakDays}-Day</strong>{" "}
+              <span className="text-[#9D96AA]">Streak</span>
             </span>
           </div>
           <Link
             href="/living-textbook"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#00E68A] px-4 py-2 text-xs font-semibold text-[#030604] hover:bg-[#19f59d] transition"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#A855F7] px-4 py-2 text-xs font-semibold text-[#05030A] hover:bg-[#C084FC] transition"
           >
             <Sparkles className="h-3.5 w-3.5" />
             <span>Open Living Textbook</span>
@@ -347,7 +347,7 @@ export function StudentWorkspaceView() {
       </div>
 
       {/* Horizontal / Wrap Compact Nav */}
-      <div className="flex flex-wrap gap-1.5 rounded-2xl border border-white/10 bg-[#080D0A] p-2">
+      <div className="flex flex-wrap gap-1.5 rounded-2xl border border-white/10 bg-[#0A0812] p-2">
         {studentNav.map((item) => {
           const active = tab === item.id;
           return (
@@ -357,8 +357,8 @@ export function StudentWorkspaceView() {
               onClick={() => setTab(item.id)}
               className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition ${
                 active
-                  ? "bg-[#00E68A] text-[#030604] font-semibold"
-                  : "text-[#929D96] hover:bg-white/[0.05] hover:text-[#F5F7F5]"
+                  ? "bg-[#A855F7] text-[#05030A] font-semibold"
+                  : "text-[#9D96AA] hover:bg-white/[0.05] hover:text-[#F7F5FA]"
               }`}
             >
               <item.icon className="h-3.5 w-3.5" />
@@ -379,8 +379,8 @@ export function StudentWorkspaceView() {
               { label: "Target Level", val: `CEFR ${personalization.level}` },
             ].map((stat) => (
               <div key={stat.label} className="studio-card p-5">
-                <div className="text-xs text-[#929D96]">{stat.label}</div>
-                <div className="font-display text-2xl font-bold text-[#00E68A] mt-1">{stat.val}</div>
+                <div className="text-xs text-[#9D96AA]">{stat.label}</div>
+                <div className="font-display text-2xl font-bold text-[#A855F7] mt-1">{stat.val}</div>
               </div>
             ))}
           </div>
@@ -410,12 +410,12 @@ export function StudentWorkspaceView() {
                 className="studio-card p-6 text-left flex flex-col justify-between space-y-4 group"
               >
                 <div>
-                  <h3 className="font-display text-lg font-semibold text-[#F5F7F5] group-hover:text-[#00E68A] transition">
+                  <h3 className="font-display text-lg font-semibold text-[#F7F5FA] group-hover:text-[#A855F7] transition">
                     {card.title}
                   </h3>
-                  <p className="text-sm text-[#929D96] mt-1">{card.desc}</p>
+                  <p className="text-sm text-[#9D96AA] mt-1">{card.desc}</p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00E68A]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A855F7]">
                   <span>Start Practice</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </span>
@@ -430,8 +430,8 @@ export function StudentWorkspaceView() {
         <div className="studio-card p-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
             <div>
-              <h2 className="font-display text-xl font-bold text-[#F5F7F5]">AI Speaking Partner</h2>
-              <p className="text-xs text-[#929D96]">
+              <h2 className="font-display text-xl font-bold text-[#F7F5FA]">AI Speaking Partner</h2>
+              <p className="text-xs text-[#9D96AA]">
                 Select a topic and level. Receive natural follow-up questions plus grammar & vocabulary coaching.
               </p>
             </div>
@@ -456,8 +456,8 @@ export function StudentWorkspaceView() {
                 onClick={() => setSpeakTopic(tp)}
                 className={`rounded-xl px-3 py-1.5 text-xs font-medium border transition ${
                   speakTopic === tp
-                    ? "border-[#00E68A] bg-[#00E68A]/15 text-[#00E68A]"
-                    : "border-white/10 bg-[#080D0A] text-[#929D96] hover:text-[#F5F7F5]"
+                    ? "border-[#A855F7] bg-[#A855F7]/15 text-[#A855F7]"
+                    : "border-white/10 bg-[#0A0812] text-[#9D96AA] hover:text-[#F7F5FA]"
                 }`}
               >
                 {tp}
@@ -471,34 +471,34 @@ export function StudentWorkspaceView() {
                 key={i}
                 className={`rounded-2xl p-4 space-y-2 ${
                   msg.sender === "student"
-                    ? "ml-auto max-w-xl bg-[#00E68A]/15 border border-[#00E68A]/30"
-                    : "mr-auto max-w-2xl bg-[#080D0A] border border-white/10"
+                    ? "ml-auto max-w-xl bg-[#A855F7]/15 border border-[#A855F7]/30"
+                    : "mr-auto max-w-2xl bg-[#0A0812] border border-white/10"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#00E68A]">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#A855F7]">
                     {msg.sender === "ai" ? `AI Coach (${speakTopic})` : "You"}
                   </span>
                   {msg.sender === "ai" && (
                     <button
                       type="button"
                       onClick={() => speakAloud(msg.text)}
-                      className="text-[#929D96] hover:text-[#00E68A]"
+                      className="text-[#9D96AA] hover:text-[#A855F7]"
                       title="Listen"
                     >
                       <Volume2 className="h-3.5 w-3.5" />
                     </button>
                   )}
                 </div>
-                <p className="text-sm text-[#F5F7F5]">{msg.text}</p>
-                {msg.coaching && <p className="text-xs text-[#929D96]">{msg.coaching}</p>}
+                <p className="text-sm text-[#F7F5FA]">{msg.text}</p>
+                {msg.coaching && <p className="text-xs text-[#9D96AA]">{msg.coaching}</p>}
                 {msg.corrections && (
                   <div className="pt-2 border-t border-white/10 space-y-1">
                     {msg.corrections.map((c, idx) => (
                       <div key={idx} className="text-xs">
                         <span className="text-amber-300">{c.issue}</span> →{" "}
-                        <span className="text-[#00E68A] font-medium">{c.fix}</span>{" "}
-                        <span className="text-[#929D96]">({c.explanation})</span>
+                        <span className="text-[#A855F7] font-medium">{c.fix}</span>{" "}
+                        <span className="text-[#9D96AA]">({c.explanation})</span>
                       </div>
                     ))}
                   </div>
@@ -513,8 +513,8 @@ export function StudentWorkspaceView() {
               onClick={handleVoiceMic}
               className={`rounded-xl border px-3.5 py-2.5 transition ${
                 listeningMic
-                  ? "border-[#00E68A] bg-[#00E68A]/20 text-[#00E68A] animate-pulse"
-                  : "border-white/10 bg-[#080D0A] text-[#929D96] hover:text-[#00E68A]"
+                  ? "border-[#A855F7] bg-[#A855F7]/20 text-[#A855F7] animate-pulse"
+                  : "border-white/10 bg-[#0A0812] text-[#9D96AA] hover:text-[#A855F7]"
               }`}
               title="Voice Input"
             >
@@ -532,7 +532,7 @@ export function StudentWorkspaceView() {
               type="button"
               disabled={speakingBusy}
               onClick={sendSpeakingMessage}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#00E68A] px-5 py-2.5 text-sm font-semibold text-[#030604] hover:bg-[#19f59d] disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#A855F7] px-5 py-2.5 text-sm font-semibold text-[#05030A] hover:bg-[#C084FC] disabled:opacity-60"
             >
               <Send className="h-4 w-4" />
               <span>Send</span>
@@ -545,16 +545,16 @@ export function StudentWorkspaceView() {
       {tab === "grammar" && (
         <div className="studio-card p-6 space-y-5">
           <div>
-            <h2 className="font-display text-xl font-bold text-[#F5F7F5]">Grammar Zone — Interactive Lab</h2>
-            <p className="text-xs text-[#929D96]">
+            <h2 className="font-display text-xl font-bold text-[#F7F5FA]">Grammar Zone — Interactive Lab</h2>
+            <p className="text-xs text-[#9D96AA]">
               Study the rule, inspect examples, and answer with instant verification.
             </p>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-2">
-            <div className="font-display text-sm font-semibold text-[#00E68A]">
+          <div className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-2">
+            <div className="font-display text-sm font-semibold text-[#A855F7]">
               Focus Rule: First Conditional & Present Perfect
             </div>
-            <p className="text-sm text-[#F5F7F5]">
+            <p className="text-sm text-[#F7F5FA]">
               Use <strong>If + Present Simple, will + Verb</strong> for real future results, and{" "}
               <strong>have / has + V3</strong> for experiences continuing to now.
             </p>
@@ -577,8 +577,8 @@ export function StudentWorkspaceView() {
           ].map((item) => {
             const pick = grammarAnswers[item.id];
             return (
-              <div key={item.id} className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-3">
-                <div className="text-sm text-[#F5F7F5]">{item.q}</div>
+              <div key={item.id} className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-3">
+                <div className="text-sm text-[#F7F5FA]">{item.q}</div>
                 <div className="flex flex-wrap gap-2">
                   {item.opts.map((opt) => (
                     <button
@@ -591,9 +591,9 @@ export function StudentWorkspaceView() {
                       className={`rounded-xl border px-3.5 py-2 text-xs transition ${
                         pick === opt
                           ? opt === item.ans
-                            ? "border-[#00E68A] bg-[#00E68A]/15 text-[#00E68A]"
+                            ? "border-[#A855F7] bg-[#A855F7]/15 text-[#A855F7]"
                             : "border-rose-400/50 bg-rose-500/10 text-rose-300"
-                          : "border-white/10 bg-[#0D1511] text-[#929D96] hover:text-[#F5F7F5]"
+                          : "border-white/10 bg-[#110D1C] text-[#9D96AA] hover:text-[#F7F5FA]"
                       }`}
                     >
                       {opt}
@@ -601,7 +601,7 @@ export function StudentWorkspaceView() {
                   ))}
                 </div>
                 {pick && (
-                  <div className={`text-xs ${pick === item.ans ? "text-[#00E68A]" : "text-amber-300"}`}>
+                  <div className={`text-xs ${pick === item.ans ? "text-[#A855F7]" : "text-amber-300"}`}>
                     {pick === item.ans ? "Correct! " : `Correct answer: ${item.ans}. `}
                     {item.exp}
                   </div>
@@ -617,30 +617,30 @@ export function StudentWorkspaceView() {
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="studio-card p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-xl font-bold text-[#F5F7F5]">Interactive Flashcards</h2>
-              <span className="text-xs text-[#929D96]">
+              <h2 className="font-display text-xl font-bold text-[#F7F5FA]">Interactive Flashcards</h2>
+              <span className="text-xs text-[#9D96AA]">
                 {cardIdx + 1} / {vocabDeck.length}
               </span>
             </div>
 
             <div
               onClick={() => setFlipped(!flipped)}
-              className="cursor-pointer rounded-2xl border border-[#00E68A]/30 bg-[#080D0A] p-8 min-h-[220px] flex flex-col justify-between transition hover:border-[#00E68A]"
+              className="cursor-pointer rounded-2xl border border-[#A855F7]/30 bg-[#0A0812] p-8 min-h-[220px] flex flex-col justify-between transition hover:border-[#A855F7]"
             >
-              <div className="flex items-center justify-between text-xs text-[#00E68A]">
+              <div className="flex items-center justify-between text-xs text-[#A855F7]">
                 <span>{activeCard.visualTag}</span>
                 <span>{flipped ? "Definition & Kazakh" : "Tap to flip"}</span>
               </div>
               {!flipped ? (
                 <div className="text-center space-y-2 py-4">
-                  <div className="font-display text-3xl font-bold text-[#F5F7F5]">{activeCard.word}</div>
-                  <div className="text-xs uppercase tracking-widest text-[#929D96]">{activeCard.pos}</div>
+                  <div className="font-display text-3xl font-bold text-[#F7F5FA]">{activeCard.word}</div>
+                  <div className="text-xs uppercase tracking-widest text-[#9D96AA]">{activeCard.pos}</div>
                 </div>
               ) : (
                 <div className="space-y-2 py-2">
-                  <div className="text-sm font-semibold text-[#00E68A]">Kazakh: {activeCard.kz}</div>
-                  <p className="text-sm text-[#F5F7F5]">{activeCard.def}</p>
-                  <p className="text-xs italic text-[#929D96]">&ldquo;{activeCard.example}&rdquo;</p>
+                  <div className="text-sm font-semibold text-[#A855F7]">Kazakh: {activeCard.kz}</div>
+                  <p className="text-sm text-[#F7F5FA]">{activeCard.def}</p>
+                  <p className="text-xs italic text-[#9D96AA]">&ldquo;{activeCard.example}&rdquo;</p>
                 </div>
               )}
               <div className="flex items-center justify-between">
@@ -650,7 +650,7 @@ export function StudentWorkspaceView() {
                     e.stopPropagation();
                     speakAloud(activeCard.word);
                   }}
-                  className="inline-flex items-center gap-1.5 text-xs text-[#929D96] hover:text-[#00E68A]"
+                  className="inline-flex items-center gap-1.5 text-xs text-[#9D96AA] hover:text-[#A855F7]"
                 >
                   <Volume2 className="h-3.5 w-3.5" />
                   <span>Pronounce</span>
@@ -662,7 +662,7 @@ export function StudentWorkspaceView() {
                     markWordMastered(activeCard.word);
                     notify(`Marked "${activeCard.word}" as learned`);
                   }}
-                  className="text-xs font-semibold text-[#00E68A] hover:underline"
+                  className="text-xs font-semibold text-[#A855F7] hover:underline"
                 >
                   Mark Learned
                 </button>
@@ -676,14 +676,14 @@ export function StudentWorkspaceView() {
                   setFlipped(false);
                   setCardIdx((i) => (i - 1 + vocabDeck.length) % vocabDeck.length);
                 }}
-                className="rounded-xl border border-white/10 bg-[#080D0A] px-4 py-2 text-xs text-[#F5F7F5]"
+                className="rounded-xl border border-white/10 bg-[#0A0812] px-4 py-2 text-xs text-[#F7F5FA]"
               >
                 Previous
               </button>
               <button
                 type="button"
                 onClick={() => setFlipped(!flipped)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#080D0A] px-4 py-2 text-xs text-[#00E68A]"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0A0812] px-4 py-2 text-xs text-[#A855F7]"
               >
                 <RotateCw className="h-3.5 w-3.5" />
                 <span>Flip Card</span>
@@ -694,7 +694,7 @@ export function StudentWorkspaceView() {
                   setFlipped(false);
                   setCardIdx((i) => (i + 1) % vocabDeck.length);
                 }}
-                className="rounded-xl bg-[#00E68A] px-4 py-2 text-xs font-semibold text-[#030604]"
+                className="rounded-xl bg-[#A855F7] px-4 py-2 text-xs font-semibold text-[#05030A]"
               >
                 Next
               </button>
@@ -703,8 +703,8 @@ export function StudentWorkspaceView() {
 
           {/* Interactive Matching Game */}
           <div className="studio-card p-6 space-y-4">
-            <h2 className="font-display text-xl font-bold text-[#F5F7F5]">Word Matching Mini-Game</h2>
-            <p className="text-xs text-[#929D96]">Select a word on the left, then click its matching definition.</p>
+            <h2 className="font-display text-xl font-bold text-[#F7F5FA]">Word Matching Mini-Game</h2>
+            <p className="text-xs text-[#9D96AA]">Select a word on the left, then click its matching definition.</p>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-2">
                 {vocabDeck.map((item) => {
@@ -717,10 +717,10 @@ export function StudentWorkspaceView() {
                       onClick={() => setMatchSelectedWord(item.word)}
                       className={`w-full rounded-xl border p-3 text-left text-xs font-semibold transition ${
                         done
-                          ? "border-[#00E68A]/30 bg-[#00E68A]/10 text-[#00E68A] opacity-70"
+                          ? "border-[#A855F7]/30 bg-[#A855F7]/10 text-[#A855F7] opacity-70"
                           : matchSelectedWord === item.word
-                          ? "border-[#00E68A] bg-[#00E68A]/15 text-[#00E68A]"
-                          : "border-white/10 bg-[#080D0A] text-[#F5F7F5]"
+                          ? "border-[#A855F7] bg-[#A855F7]/15 text-[#A855F7]"
+                          : "border-white/10 bg-[#0A0812] text-[#F7F5FA]"
                       }`}
                     >
                       {item.word}
@@ -749,8 +749,8 @@ export function StudentWorkspaceView() {
                       }}
                       className={`w-full rounded-xl border p-3 text-left text-xs transition ${
                         done
-                          ? "border-[#00E68A]/30 bg-[#00E68A]/10 text-[#00E68A]"
-                          : "border-white/10 bg-[#080D0A] text-[#929D96] hover:text-[#F5F7F5]"
+                          ? "border-[#A855F7]/30 bg-[#A855F7]/10 text-[#A855F7]"
+                          : "border-white/10 bg-[#0A0812] text-[#9D96AA] hover:text-[#F7F5FA]"
                       }`}
                     >
                       {item.def}
@@ -767,8 +767,8 @@ export function StudentWorkspaceView() {
       {tab === "writing" && (
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="studio-card p-6 space-y-4">
-            <h2 className="font-display text-xl font-bold text-[#F5F7F5]">AI Writing Assistant</h2>
-            <p className="text-xs text-[#929D96]">
+            <h2 className="font-display text-xl font-bold text-[#F7F5FA]">AI Writing Assistant</h2>
+            <p className="text-xs text-[#9D96AA]">
               Paste or write a paragraph. Get grammar & spelling diagnostics, vocabulary upgrades, and a polished rewrite.
             </p>
             <textarea
@@ -782,7 +782,7 @@ export function StudentWorkspaceView() {
               type="button"
               disabled={writingBusy}
               onClick={analyzeWriting}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#00E68A] px-5 py-2.5 text-sm font-semibold text-[#030604] hover:bg-[#19f59d]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#A855F7] px-5 py-2.5 text-sm font-semibold text-[#05030A] hover:bg-[#C084FC]"
             >
               <Sparkles className="h-4 w-4" />
               <span>{writingBusy ? "Analyzing..." : "Analyze & Improve Writing"}</span>
@@ -790,35 +790,35 @@ export function StudentWorkspaceView() {
           </div>
 
           <div className="studio-card p-6 space-y-4">
-            <h3 className="font-display text-lg font-bold text-[#F5F7F5]">AI Feedback & Improved Draft</h3>
+            <h3 className="font-display text-lg font-bold text-[#F7F5FA]">AI Feedback & Improved Draft</h3>
             {!writingResult ? (
-              <p className="text-sm text-[#929D96]">
+              <p className="text-sm text-[#9D96AA]">
                 Click &ldquo;Analyze &amp; Improve Writing&rdquo; to inspect detected corrections and upgraded phrasing.
               </p>
             ) : (
               <div className="space-y-4">
-                <div className="flex items-center justify-between rounded-xl border border-[#00E68A]/30 bg-[#00E68A]/10 px-4 py-2.5">
-                  <span className="text-xs font-semibold text-[#00E68A]">Writing Clarity Score</span>
-                  <span className="font-display text-lg font-bold text-[#00E68A]">{writingResult.score}/100</span>
+                <div className="flex items-center justify-between rounded-xl border border-[#A855F7]/30 bg-[#A855F7]/10 px-4 py-2.5">
+                  <span className="text-xs font-semibold text-[#A855F7]">Writing Clarity Score</span>
+                  <span className="font-display text-lg font-bold text-[#A855F7]">{writingResult.score}/100</span>
                 </div>
-                <p className="text-xs text-[#929D96]">{writingResult.summaryFeedback}</p>
+                <p className="text-xs text-[#9D96AA]">{writingResult.summaryFeedback}</p>
                 <div className="space-y-2">
                   {writingResult.issues.map((iss, idx) => (
-                    <div key={idx} className="rounded-xl border border-white/10 bg-[#080D0A] p-3 text-xs space-y-0.5">
+                    <div key={idx} className="rounded-xl border border-white/10 bg-[#0A0812] p-3 text-xs space-y-0.5">
                       <div>
-                        <span className="uppercase text-[10px] text-[#00E68A] mr-2">{iss.type}</span>
+                        <span className="uppercase text-[10px] text-[#A855F7] mr-2">{iss.type}</span>
                         <span className="text-rose-400 line-through">{iss.original}</span> →{" "}
-                        <span className="text-[#00E68A] font-semibold">{iss.suggestion}</span>
+                        <span className="text-[#A855F7] font-semibold">{iss.suggestion}</span>
                       </div>
-                      <div className="text-[#929D96]">{iss.reason}</div>
+                      <div className="text-[#9D96AA]">{iss.reason}</div>
                     </div>
                   ))}
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-1.5">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#00E68A]">
+                <div className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-1.5">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#A855F7]">
                     Improved Version
                   </div>
-                  <p className="text-sm text-[#F5F7F5] leading-relaxed">{writingResult.improvedVersion}</p>
+                  <p className="text-sm text-[#F7F5FA] leading-relaxed">{writingResult.improvedVersion}</p>
                 </div>
               </div>
             )}
@@ -830,7 +830,7 @@ export function StudentWorkspaceView() {
       {tab === "reading" && (
         <div className="studio-card p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-            <h2 className="font-display text-xl font-bold text-[#F5F7F5]">Leveled Reading Zone</h2>
+            <h2 className="font-display text-xl font-bold text-[#F7F5FA]">Leveled Reading Zone</h2>
             <div className="flex gap-1.5">
               {(["A1", "A2", "B1", "B2"] as EnglishLevel[]).map((lvl) => (
                 <button
@@ -842,8 +842,8 @@ export function StudentWorkspaceView() {
                   }}
                   className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
                     readingLevel === lvl
-                      ? "bg-[#00E68A] text-[#030604]"
-                      : "border border-white/10 bg-[#080D0A] text-[#929D96]"
+                      ? "bg-[#A855F7] text-[#05030A]"
+                      : "border border-white/10 bg-[#0A0812] text-[#9D96AA]"
                   }`}
                 >
                   {lvl}
@@ -852,21 +852,21 @@ export function StudentWorkspaceView() {
             </div>
           </div>
 
-          <h3 className="font-display text-lg font-semibold text-[#00E68A]">{readingLibrary[readingLevel].title}</h3>
-          <p className="rounded-2xl border border-white/10 bg-[#080D0A] p-5 text-sm leading-relaxed text-[#F5F7F5]">
+          <h3 className="font-display text-lg font-semibold text-[#A855F7]">{readingLibrary[readingLevel].title}</h3>
+          <p className="rounded-2xl border border-white/10 bg-[#0A0812] p-5 text-sm leading-relaxed text-[#F7F5FA]">
             {readingLibrary[readingLevel].text}
           </p>
 
           <div className="grid sm:grid-cols-2 gap-3">
             {readingLibrary[readingLevel].vocab.map((v) => (
-              <div key={v.word} className="rounded-xl border border-white/10 bg-[#080D0A] p-3 text-xs">
-                <strong className="text-[#00E68A]">{v.word}</strong>: <span className="text-[#929D96]">{v.note}</span>
+              <div key={v.word} className="rounded-xl border border-white/10 bg-[#0A0812] p-3 text-xs">
+                <strong className="text-[#A855F7]">{v.word}</strong>: <span className="text-[#9D96AA]">{v.note}</span>
               </div>
             ))}
           </div>
 
           <div className="space-y-3 pt-2">
-            <div className="text-sm font-medium text-[#F5F7F5]">{readingLibrary[readingLevel].question}</div>
+            <div className="text-sm font-medium text-[#F7F5FA]">{readingLibrary[readingLevel].question}</div>
             <div className="grid sm:grid-cols-2 gap-2">
               {readingLibrary[readingLevel].options.map((opt) => (
                 <button
@@ -881,9 +881,9 @@ export function StudentWorkspaceView() {
                   className={`rounded-xl border p-3 text-left text-xs transition ${
                     readingChoice === opt
                       ? opt === readingLibrary[readingLevel].answer
-                        ? "border-[#00E68A] bg-[#00E68A]/15 text-[#00E68A]"
+                        ? "border-[#A855F7] bg-[#A855F7]/15 text-[#A855F7]"
                         : "border-rose-400/50 bg-rose-500/10 text-rose-300"
-                      : "border-white/10 bg-[#080D0A] text-[#929D96] hover:text-[#F5F7F5]"
+                      : "border-white/10 bg-[#0A0812] text-[#9D96AA] hover:text-[#F7F5FA]"
                   }`}
                 >
                   {opt}
@@ -899,14 +899,14 @@ export function StudentWorkspaceView() {
         <div className="studio-card p-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="font-display text-xl font-bold text-[#F5F7F5]">Listening Zone</h2>
-              <p className="text-xs text-[#929D96]">Play the audio briefing, toggle transcript, and check comprehension.</p>
+              <h2 className="font-display text-xl font-bold text-[#F7F5FA]">Listening Zone</h2>
+              <p className="text-xs text-[#9D96AA]">Play the audio briefing, toggle transcript, and check comprehension.</p>
             </div>
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => speakAloud(listeningScript)}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#00E68A] px-4 py-2 text-xs font-semibold text-[#030604]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#A855F7] px-4 py-2 text-xs font-semibold text-[#05030A]"
               >
                 <Volume2 className="h-4 w-4" />
                 <span>Play Audio</span>
@@ -914,7 +914,7 @@ export function StudentWorkspaceView() {
               <button
                 type="button"
                 onClick={() => setShowTranscript(!showTranscript)}
-                className="rounded-xl border border-white/10 bg-[#080D0A] px-4 py-2 text-xs text-[#F5F7F5]"
+                className="rounded-xl border border-white/10 bg-[#0A0812] px-4 py-2 text-xs text-[#F7F5FA]"
               >
                 {showTranscript ? "Hide Transcript" : "Show Transcript"}
               </button>
@@ -922,13 +922,13 @@ export function StudentWorkspaceView() {
           </div>
 
           {showTranscript && (
-            <div className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 text-sm text-[#929D96] leading-relaxed">
+            <div className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 text-sm text-[#9D96AA] leading-relaxed">
               {listeningScript}
             </div>
           )}
 
-          <div className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-3">
-            <div className="text-sm font-medium text-[#F5F7F5]">
+          <div className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-3">
+            <div className="text-sm font-medium text-[#F7F5FA]">
               What do students share with partner classrooms abroad?
             </div>
             <div className="grid sm:grid-cols-2 gap-2">
@@ -948,9 +948,9 @@ export function StudentWorkspaceView() {
                   className={`rounded-xl border p-3 text-left text-xs transition ${
                     listeningChoice === opt
                       ? opt.startsWith("Weekly reports")
-                        ? "border-[#00E68A] bg-[#00E68A]/15 text-[#00E68A]"
+                        ? "border-[#A855F7] bg-[#A855F7]/15 text-[#A855F7]"
                         : "border-rose-400/50 bg-rose-500/10 text-rose-300"
-                      : "border-white/10 bg-[#0D1511] text-[#929D96]"
+                      : "border-white/10 bg-[#110D1C] text-[#9D96AA]"
                   }`}
                 >
                   {opt}
@@ -966,19 +966,19 @@ export function StudentWorkspaceView() {
         <div className="studio-card p-6 space-y-5">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-display text-xl font-bold text-[#F5F7F5]">English Challenge Arena</h2>
-              <p className="text-xs text-[#929D96]">Interactive rapid-fire rounds right in the browser.</p>
+              <h2 className="font-display text-xl font-bold text-[#F7F5FA]">English Challenge Arena</h2>
+              <p className="text-xs text-[#9D96AA]">Interactive rapid-fire rounds right in the browser.</p>
             </div>
-            <div className="rounded-xl border border-[#00E68A]/30 bg-[#00E68A]/10 px-3.5 py-1.5 text-xs font-semibold text-[#00E68A]">
+            <div className="rounded-xl border border-[#A855F7]/30 bg-[#A855F7]/10 px-3.5 py-1.5 text-xs font-semibold text-[#A855F7]">
               Score: {gameScore} / {gameRounds.length}
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-[#080D0A] p-5 space-y-4">
-            <div className="text-xs text-[#00E68A] uppercase tracking-wider">
+          <div className="rounded-2xl border border-white/10 bg-[#0A0812] p-5 space-y-4">
+            <div className="text-xs text-[#A855F7] uppercase tracking-wider">
               Round {gameStep + 1} of {gameRounds.length}
             </div>
-            <div className="text-base font-medium text-[#F5F7F5]">{gameRounds[gameStep].prompt}</div>
+            <div className="text-base font-medium text-[#F7F5FA]">{gameRounds[gameStep].prompt}</div>
             <div className="space-y-2">
               {gameRounds[gameStep].options.map((opt) => {
                 const isCorrect = opt === gameRounds[gameStep].answer;
@@ -994,9 +994,9 @@ export function StudentWorkspaceView() {
                     className={`w-full rounded-xl border p-3 text-left text-sm transition ${
                       gamePicked === opt
                         ? isCorrect
-                          ? "border-[#00E68A] bg-[#00E68A]/15 text-[#00E68A]"
+                          ? "border-[#A855F7] bg-[#A855F7]/15 text-[#A855F7]"
                           : "border-rose-400/50 bg-rose-500/10 text-rose-300"
-                        : "border-white/10 bg-[#0D1511] text-[#F5F7F5] hover:border-[#00E68A]/40"
+                        : "border-white/10 bg-[#110D1C] text-[#F7F5FA] hover:border-[#A855F7]/40"
                     }`}
                   >
                     {opt}
@@ -1006,7 +1006,7 @@ export function StudentWorkspaceView() {
             </div>
             {gamePicked && (
               <div className="flex items-center justify-between pt-2">
-                <span className="text-xs text-[#00E68A]">
+                <span className="text-xs text-[#A855F7]">
                   {gamePicked === gameRounds[gameStep].answer
                     ? "Spot on!"
                     : `Correct: ${gameRounds[gameStep].answer}`}
@@ -1024,7 +1024,7 @@ export function StudentWorkspaceView() {
                       setGamePicked(null);
                     }
                   }}
-                  className="rounded-xl bg-[#00E68A] px-4 py-2 text-xs font-semibold text-[#030604]"
+                  className="rounded-xl bg-[#A855F7] px-4 py-2 text-xs font-semibold text-[#05030A]"
                 >
                   {gameStep + 1 < gameRounds.length ? "Next Round" : "Finish & Save Score"}
                 </button>
@@ -1038,20 +1038,20 @@ export function StudentWorkspaceView() {
       {tab === "progress" && (
         <div className="studio-card p-6 space-y-5">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-xl font-bold text-[#F5F7F5]">Skill Mastery Snapshot</h2>
-            <Link href="/progress" className="text-xs font-semibold text-[#00E68A] hover:underline">
+            <h2 className="font-display text-xl font-bold text-[#F7F5FA]">Skill Mastery Snapshot</h2>
+            <Link href="/progress" className="text-xs font-semibold text-[#A855F7] hover:underline">
               Open Full Analytics Page
             </Link>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {Object.entries(progress.skills).map(([skill, val]) => (
-              <div key={skill} className="rounded-2xl border border-white/10 bg-[#080D0A] p-4 space-y-2">
+              <div key={skill} className="rounded-2xl border border-white/10 bg-[#0A0812] p-4 space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="capitalize font-medium text-[#F5F7F5]">{skill}</span>
-                  <span className="text-[#00E68A] font-semibold">{val}%</span>
+                  <span className="capitalize font-medium text-[#F7F5FA]">{skill}</span>
+                  <span className="text-[#A855F7] font-semibold">{val}%</span>
                 </div>
                 <div className="h-2 rounded-full bg-white/10 overflow-hidden">
-                  <div className="h-full rounded-full bg-[#00E68A]" style={{ width: `${val}%` }} />
+                  <div className="h-full rounded-full bg-[#A855F7]" style={{ width: `${val}%` }} />
                 </div>
               </div>
             ))}

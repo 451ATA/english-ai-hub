@@ -21,18 +21,18 @@ export function PersonalizationBar({ compact = false }: { compact?: boolean }) {
   const { personalization, updatePersonalization } = useHub();
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#080D0A]/90 p-4 space-y-3">
+    <div className="rounded-2xl border border-white/10 bg-[#0A0812]/90 p-4 space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#00E68A]">
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#A855F7]">
           <Sliders className="h-3.5 w-3.5" />
           <span>Shared Personalization Profile</span>
         </div>
-        <span className="text-[11px] text-[#929D96]">Synced across all AI tools</span>
+        <span className="text-[11px] text-[#9D96AA]">Synced across all AI tools</span>
       </div>
 
       <div className={`grid gap-3 ${compact ? "sm:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-6"}`}>
         <div>
-          <label className="block text-[11px] text-[#929D96] mb-1">Grade (5–11)</label>
+          <label className="block text-[11px] text-[#9D96AA] mb-1">Grade (5–11)</label>
           <select
             value={personalization.grade}
             onChange={(e) => updatePersonalization({ grade: Number(e.target.value) as GradeLevel })}
@@ -47,7 +47,7 @@ export function PersonalizationBar({ compact = false }: { compact?: boolean }) {
         </div>
 
         <div>
-          <label className="block text-[11px] text-[#929D96] mb-1">English Level</label>
+          <label className="block text-[11px] text-[#9D96AA] mb-1">English Level</label>
           <select
             value={personalization.level}
             onChange={(e) => updatePersonalization({ level: e.target.value as EnglishLevel })}
@@ -62,7 +62,7 @@ export function PersonalizationBar({ compact = false }: { compact?: boolean }) {
         </div>
 
         <div className={compact ? "" : "lg:col-span-2"}>
-          <label className="block text-[11px] text-[#929D96] mb-1">Topic</label>
+          <label className="block text-[11px] text-[#9D96AA] mb-1">Topic</label>
           <input
             type="text"
             value={personalization.topic}
@@ -75,7 +75,7 @@ export function PersonalizationBar({ compact = false }: { compact?: boolean }) {
         {!compact && (
           <>
             <div>
-              <label className="block text-[11px] text-[#929D96] mb-1">Exercise Type</label>
+              <label className="block text-[11px] text-[#9D96AA] mb-1">Exercise Type</label>
               <select
                 value={personalization.exerciseType}
                 onChange={(e) => updatePersonalization({ exerciseType: e.target.value as ExerciseType })}
@@ -91,7 +91,7 @@ export function PersonalizationBar({ compact = false }: { compact?: boolean }) {
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-[11px] text-[#929D96] mb-1">Difficulty</label>
+                <label className="block text-[11px] text-[#9D96AA] mb-1">Difficulty</label>
                 <select
                   value={personalization.difficulty}
                   onChange={(e) => updatePersonalization({ difficulty: e.target.value as DifficultyLevel })}
@@ -105,7 +105,7 @@ export function PersonalizationBar({ compact = false }: { compact?: boolean }) {
                 </select>
               </div>
               <div>
-                <label className="block text-[11px] text-[#929D96] mb-1">Questions</label>
+                <label className="block text-[11px] text-[#9D96AA] mb-1">Questions</label>
                 <input
                   type="number"
                   min={3}

@@ -9,17 +9,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        obsidian: "#030604",
-        surface: "#080D0A",
-        card: "#0D1511",
-        emerald: {
-          accent: "#00E68A",
-          secondary: "#087A49",
-          muted: "#174A32",
+        obsidian: "#05030A",
+        surface: "#0A0812",
+        card: "#110D1C",
+        violet: {
+          accent: "#A855F7",
+          secondary: "#7E22CE",
+          muted: "#3B1D5E",
         },
         text: {
-          primary: "#F5F7F5",
-          secondary: "#929D96",
+          primary: "#F7F5FA",
+          secondary: "#9D96AA",
         },
       },
       fontFamily: {
@@ -32,8 +32,8 @@ const config: Config = {
         "3xl": "20px",
       },
       boxShadow: {
-        emerald: "0 0 36px -6px rgba(0, 230, 138, 0.16)",
-        "emerald-sm": "0 0 20px -4px rgba(0, 230, 138, 0.14)",
+        violet: "0 0 36px -6px rgba(168, 85, 247, 0.16)",
+        "emerald-sm": "0 0 20px -4px rgba(168, 85, 247, 0.14)",
       },
     },
   },

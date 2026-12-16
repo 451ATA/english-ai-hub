@@ -27,16 +27,16 @@ export default function ResourcesPage() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#00E68A]">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A855F7]">
             TEACHING RESOURCES LIBRARY
           </span>
-          <h1 className="font-display text-3xl font-bold text-[#F5F7F5] mt-1">
+          <h1 className="font-display text-3xl font-bold text-[#F7F5FA] mt-1">
             Saved Lessons, Worksheets & Living Units
           </h1>
         </div>
         <Link
           href="/teacher"
-          className="inline-flex items-center gap-2 rounded-xl bg-[#00E68A] px-4 py-2.5 text-xs font-semibold text-[#030604] hover:bg-[#19f59d]"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#A855F7] px-4 py-2.5 text-xs font-semibold text-[#05030A] hover:bg-[#C084FC]"
         >
           <Sparkles className="h-3.5 w-3.5" />
           <span>Create New Material</span>
@@ -46,7 +46,7 @@ export default function ResourcesPage() {
       {/* Filters */}
       <div className="studio-card p-4 flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="h-4 w-4 text-[#929D96] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="h-4 w-4 text-[#9D96AA] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={query}
@@ -63,8 +63,8 @@ export default function ResourcesPage() {
               onClick={() => setFilterLevel(lvl)}
               className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
                 filterLevel === lvl
-                  ? "bg-[#00E68A] text-[#030604]"
-                  : "border border-white/10 bg-[#080D0A] text-[#929D96]"
+                  ? "bg-[#A855F7] text-[#05030A]"
+                  : "border border-white/10 bg-[#0A0812] text-[#9D96AA]"
               }`}
             >
               {lvl}
@@ -76,8 +76,8 @@ export default function ResourcesPage() {
       {/* Library Grid */}
       {filtered.length === 0 ? (
         <div className="studio-card p-10 text-center space-y-2">
-          <p className="font-display text-lg text-[#F5F7F5]">No matching resources found</p>
-          <p className="text-sm text-[#929D96]">Generate and save materials from the Teacher AI Workspace or AI Living Textbook.</p>
+          <p className="font-display text-lg text-[#F7F5FA]">No matching resources found</p>
+          <p className="text-sm text-[#9D96AA]">Generate and save materials from the Teacher AI Workspace or AI Living Textbook.</p>
         </div>
       ) : (
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -85,24 +85,24 @@ export default function ResourcesPage() {
             <div key={item.id} className="studio-card p-6 flex flex-col justify-between space-y-4">
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="rounded-lg border border-[#00E68A]/30 bg-[#00E68A]/10 px-2.5 py-0.5 text-[#00E68A] uppercase">
+                  <span className="rounded-lg border border-[#A855F7]/30 bg-[#A855F7]/10 px-2.5 py-0.5 text-[#A855F7] uppercase">
                     {item.tool}
                   </span>
-                  <span className="text-[#929D96]">
+                  <span className="text-[#9D96AA]">
                     Grade {item.grade} • {item.level}
                   </span>
                 </div>
-                <h2 className="font-display text-lg font-semibold text-[#F5F7F5]">{item.title}</h2>
-                <p className="text-xs text-[#929D96] leading-relaxed">{item.summary}</p>
+                <h2 className="font-display text-lg font-semibold text-[#F7F5FA]">{item.title}</h2>
+                <p className="text-xs text-[#9D96AA] leading-relaxed">{item.summary}</p>
               </div>
 
               <div className="flex items-center justify-between pt-3 border-t border-white/10">
-                <span className="text-[11px] text-[#929D96]">{item.createdAt}</span>
+                <span className="text-[11px] text-[#9D96AA]">{item.createdAt}</span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setSelected(item)}
-                    className="rounded-lg border border-white/10 bg-[#080D0A] p-2 text-[#929D96] hover:text-[#00E68A]"
+                    className="rounded-lg border border-white/10 bg-[#0A0812] p-2 text-[#9D96AA] hover:text-[#A855F7]"
                     title="Inspect Material"
                   >
                     <Eye className="h-3.5 w-3.5" />
@@ -124,7 +124,7 @@ export default function ResourcesPage() {
                       );
                       notify("Exported PDF");
                     }}
-                    className="rounded-lg border border-white/10 bg-[#080D0A] p-2 text-[#929D96] hover:text-[#00E68A]"
+                    className="rounded-lg border border-white/10 bg-[#0A0812] p-2 text-[#9D96AA] hover:text-[#A855F7]"
                     title="Export PDF"
                   >
                     <FileDown className="h-3.5 w-3.5" />
@@ -132,7 +132,7 @@ export default function ResourcesPage() {
                   <button
                     type="button"
                     onClick={() => deleteMaterial(item.id)}
-                    className="rounded-lg border border-white/10 bg-[#080D0A] p-2 text-[#929D96] hover:text-rose-400"
+                    className="rounded-lg border border-white/10 bg-[#0A0812] p-2 text-[#9D96AA] hover:text-rose-400"
                     title="Delete"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -147,24 +147,24 @@ export default function ResourcesPage() {
       {/* Inspector Modal */}
       {selected && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-[20px] border border-white/15 bg-[#080D0A] p-6 space-y-4">
+          <div className="w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-[20px] border border-white/15 bg-[#0A0812] p-6 space-y-4">
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-3">
               <div>
-                <h3 className="font-display text-xl font-bold text-[#F5F7F5]">{selected.title}</h3>
-                <p className="text-xs text-[#00E68A]">
+                <h3 className="font-display text-xl font-bold text-[#F7F5FA]">{selected.title}</h3>
+                <p className="text-xs text-[#A855F7]">
                   Grade {selected.grade} • {selected.level} • {selected.tool}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="rounded-xl border border-white/10 px-3 py-1.5 text-xs text-[#929D96] hover:text-[#F5F7F5]"
+                className="rounded-xl border border-white/10 px-3 py-1.5 text-xs text-[#9D96AA] hover:text-[#F7F5FA]"
               >
                 Close
               </button>
             </div>
-            <p className="text-sm text-[#929D96]">{selected.summary}</p>
-            <pre className="rounded-2xl border border-white/10 bg-[#030604] p-4 text-xs text-[#F5F7F5] overflow-x-auto whitespace-pre-wrap">
+            <p className="text-sm text-[#9D96AA]">{selected.summary}</p>
+            <pre className="rounded-2xl border border-white/10 bg-[#05030A] p-4 text-xs text-[#F7F5FA] overflow-x-auto whitespace-pre-wrap">
               {JSON.stringify(selected.content, null, 2)}
             </pre>
           </div>

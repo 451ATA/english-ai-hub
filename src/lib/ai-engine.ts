@@ -63,7 +63,7 @@ export function generateDemoLessonPlan(params: {
     objectives: customObj,
     introduction: `Students enter the lesson through a visual prompt connected to ${topic}, activating prior knowledge suited for Grade ${params.grade} (${levelDescriptor[params.level].label}). The teacher frames the real-world relevance and introduces the success criteria.`,
     warmUp: {
-      title: "Emerald Pulse Hook & Word Association",
+      title: "Violet Pulse Hook & Word Association",
       duration: "6 min",
       instructions: `Display 3 headline prompts about ${topic}. In pairs, learners predict 5 English words they expect to encounter and share one quick personal connection.`,
     },
@@ -655,7 +655,7 @@ export function generateDemoGame(params: {
     title: `${topic} — ${params.gameType}`,
     gameType: params.gameType,
     level: params.level,
-    rules: `Play individually or in classroom teams. Answer each challenge accurately to build your emerald streak.`,
+    rules: `Play individually or in classroom teams. Answer each challenge accurately to build your violet streak.`,
     items: [
       {
         id: "gm1",

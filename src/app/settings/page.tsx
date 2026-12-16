@@ -11,10 +11,10 @@ export default function SettingsPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
       <div>
-        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#00E68A]">
+        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A855F7]">
           SETTINGS & PROFILE
         </span>
-        <h1 className="font-display text-3xl font-bold text-[#F5F7F5] mt-1">
+        <h1 className="font-display text-3xl font-bold text-[#F7F5FA] mt-1">
           Workspace Preferences & System Status
         </h1>
       </div>
@@ -22,11 +22,11 @@ export default function SettingsPage() {
       <div className="grid gap-6 md:grid-cols-2">
         {/* Role Switcher */}
         <div className="studio-card p-6 space-y-4">
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#F5F7F5]">
-            <UserCheck className="h-4 w-4 text-[#00E68A]" />
+          <div className="flex items-center gap-2 text-sm font-semibold text-[#F7F5FA]">
+            <UserCheck className="h-4 w-4 text-[#A855F7]" />
             <span>Active Workspace Role</span>
           </div>
-          <p className="text-xs text-[#929D96]">
+          <p className="text-xs text-[#9D96AA]">
             Select your primary role for personalized defaults across Teacher and Student studios.
           </p>
           <div className="grid grid-cols-2 gap-3">
@@ -40,8 +40,8 @@ export default function SettingsPage() {
                 }}
                 className={`rounded-xl border p-3 text-sm font-semibold capitalize transition ${
                   role === r
-                    ? "border-[#00E68A] bg-[#00E68A]/15 text-[#00E68A]"
-                    : "border-white/10 bg-[#080D0A] text-[#929D96]"
+                    ? "border-[#A855F7] bg-[#A855F7]/15 text-[#A855F7]"
+                    : "border-white/10 bg-[#0A0812] text-[#9D96AA]"
                 }`}
               >
                 {r}
@@ -52,11 +52,11 @@ export default function SettingsPage() {
 
         {/* Language */}
         <div className="studio-card p-6 space-y-4">
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#F5F7F5]">
-            <Globe className="h-4 w-4 text-[#00E68A]" />
+          <div className="flex items-center gap-2 text-sm font-semibold text-[#F7F5FA]">
+            <Globe className="h-4 w-4 text-[#A855F7]" />
             <span>Interface Language</span>
           </div>
-          <p className="text-xs text-[#929D96]">
+          <p className="text-xs text-[#9D96AA]">
             Toggle between English and Kazakh (Қазақ тілі) across platform navigation and headlines.
           </p>
           <div className="grid grid-cols-2 gap-3">
@@ -68,8 +68,8 @@ export default function SettingsPage() {
               }}
               className={`rounded-xl border p-3 text-sm font-semibold transition ${
                 language === "en"
-                  ? "border-[#00E68A] bg-[#00E68A]/15 text-[#00E68A]"
-                  : "border-white/10 bg-[#080D0A] text-[#929D96]"
+                  ? "border-[#A855F7] bg-[#A855F7]/15 text-[#A855F7]"
+                  : "border-white/10 bg-[#0A0812] text-[#9D96AA]"
               }`}
             >
               English (EN)
@@ -82,8 +82,8 @@ export default function SettingsPage() {
               }}
               className={`rounded-xl border p-3 text-sm font-semibold transition ${
                 language === "kz"
-                  ? "border-[#00E68A] bg-[#00E68A]/15 text-[#00E68A]"
-                  : "border-white/10 bg-[#080D0A] text-[#929D96]"
+                  ? "border-[#A855F7] bg-[#A855F7]/15 text-[#A855F7]"
+                  : "border-white/10 bg-[#0A0812] text-[#9D96AA]"
               }`}
             >
               Қазақша (ҚАЗ)
@@ -94,8 +94,8 @@ export default function SettingsPage() {
 
       {/* Default Personalization */}
       <div className="space-y-3">
-        <div className="flex items-center gap-2 text-sm font-semibold text-[#F5F7F5]">
-          <Sliders className="h-4 w-4 text-[#00E68A]" />
+        <div className="flex items-center gap-2 text-sm font-semibold text-[#F7F5FA]">
+          <Sliders className="h-4 w-4 text-[#A855F7]" />
           <span>Curriculum Defaults</span>
         </div>
         <PersonalizationBar />
@@ -103,14 +103,14 @@ export default function SettingsPage() {
 
       {/* AI & Supabase Integration Status */}
       <div className="studio-card p-6 space-y-3">
-        <div className="flex items-center gap-2 text-sm font-semibold text-[#F5F7F5]">
-          <ShieldCheck className="h-4 w-4 text-[#00E68A]" />
+        <div className="flex items-center gap-2 text-sm font-semibold text-[#F7F5FA]">
+          <ShieldCheck className="h-4 w-4 text-[#A855F7]" />
           <span>Server-Side AI & Database Integration Status</span>
         </div>
-        <div className="rounded-xl border border-white/10 bg-[#080D0A] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="rounded-xl border border-white/10 bg-[#0A0812] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="text-sm font-medium text-[#F5F7F5]">{aiProviderLabel}</div>
-            <p className="text-xs text-[#929D96] mt-0.5">
+            <div className="text-sm font-medium text-[#F7F5FA]">{aiProviderLabel}</div>
+            <p className="text-xs text-[#9D96AA] mt-0.5">
               {aiMode === "live"
                 ? "Server-side AI key detected. Requests route securely through Next.js API handlers."
                 : "Running on transparent Studio Demo Engine. Configure DEEPSEEK_API_KEY (or GEMINI_API_KEY / OPENAI_API_KEY) and Supabase env vars in .env.local or Vercel Environment Variables to activate live cloud generation."}
@@ -119,8 +119,8 @@ export default function SettingsPage() {
           <span
             className={`rounded-xl px-3 py-1.5 text-xs font-semibold shrink-0 ${
               aiMode === "live"
-                ? "bg-[#00E68A]/15 text-[#00E68A] border border-[#00E68A]/35"
-                : "bg-[#0D1511] text-[#929D96] border border-white/10"
+                ? "bg-[#A855F7]/15 text-[#A855F7] border border-[#A855F7]/35"
+                : "bg-[#110D1C] text-[#9D96AA] border border-white/10"
             }`}
           >
             {aiMode === "live" ? "Live Mode" : "Demo Mode"}

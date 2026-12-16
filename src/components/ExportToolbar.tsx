@@ -63,9 +63,9 @@ export function ExportToolbar({
           exportToPdf(title, subtitle, sections, filename);
           notify("Downloaded PDF document");
         }}
-        className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#080D0A] px-3 py-1.5 text-xs font-medium text-[#F5F7F5] hover:border-[#00E68A]/45 hover:text-[#00E68A] transition"
+        className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0A0812] px-3 py-1.5 text-xs font-medium text-[#F7F5FA] hover:border-[#A855F7]/45 hover:text-[#A855F7] transition"
       >
-        <FileDown className="h-3.5 w-3.5 text-[#00E68A]" />
+        <FileDown className="h-3.5 w-3.5 text-[#A855F7]" />
         <span>Export PDF</span>
       </button>
 
@@ -75,25 +75,25 @@ export function ExportToolbar({
           await exportToDocx(title, subtitle, sections, filename);
           notify("Downloaded DOCX document");
         }}
-        className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#080D0A] px-3 py-1.5 text-xs font-medium text-[#F5F7F5] hover:border-[#00E68A]/45 hover:text-[#00E68A] transition"
+        className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0A0812] px-3 py-1.5 text-xs font-medium text-[#F7F5FA] hover:border-[#A855F7]/45 hover:text-[#A855F7] transition"
       >
-        <FileText className="h-3.5 w-3.5 text-[#00E68A]" />
+        <FileText className="h-3.5 w-3.5 text-[#A855F7]" />
         <span>Export DOCX</span>
       </button>
 
       <button
         type="button"
         onClick={() => window.print()}
-        className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#080D0A] px-3 py-1.5 text-xs font-medium text-[#F5F7F5] hover:border-[#00E68A]/45 hover:text-[#00E68A] transition"
+        className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0A0812] px-3 py-1.5 text-xs font-medium text-[#F7F5FA] hover:border-[#A855F7]/45 hover:text-[#A855F7] transition"
       >
-        <Printer className="h-3.5 w-3.5 text-[#929D96]" />
+        <Printer className="h-3.5 w-3.5 text-[#9D96AA]" />
         <span>Print</span>
       </button>
 
       <button
         type="button"
         onClick={handleSave}
-        className="inline-flex items-center gap-1.5 rounded-xl border border-[#00E68A]/35 bg-[#00E68A]/10 px-3 py-1.5 text-xs font-semibold text-[#00E68A] hover:bg-[#00E68A]/20 transition"
+        className="inline-flex items-center gap-1.5 rounded-xl border border-[#A855F7]/35 bg-[#A855F7]/10 px-3 py-1.5 text-xs font-semibold text-[#A855F7] hover:bg-[#A855F7]/20 transition"
       >
         {saved ? <Check className="h-3.5 w-3.5" /> : <BookmarkPlus className="h-3.5 w-3.5" />}
         <span>{saved ? "Saved" : "Save"}</span>
@@ -102,9 +102,9 @@ export function ExportToolbar({
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#080D0A] px-3 py-1.5 text-xs font-medium text-[#929D96] hover:text-[#F5F7F5] transition"
+        className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0A0812] px-3 py-1.5 text-xs font-medium text-[#9D96AA] hover:text-[#F7F5FA] transition"
       >
-        {copied ? <Check className="h-3.5 w-3.5 text-[#00E68A]" /> : <Copy className="h-3.5 w-3.5" />}
+        {copied ? <Check className="h-3.5 w-3.5 text-[#A855F7]" /> : <Copy className="h-3.5 w-3.5" />}
         <span>{copied ? "Copied" : "Copy"}</span>
       </button>
     </div>

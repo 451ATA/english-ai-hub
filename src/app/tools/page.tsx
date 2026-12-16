@@ -44,7 +44,7 @@ export default function ToolsWorkspacePage() {
           <button
             type="button"
             onClick={() => setSelectedTool(null)}
-            className="rounded-xl border border-white/10 bg-[#080D0A] px-3.5 py-2 text-xs font-medium text-[#929D96] hover:text-[#00E68A] transition"
+            className="rounded-xl border border-white/10 bg-[#0A0812] px-3.5 py-2 text-xs font-medium text-[#9D96AA] hover:text-[#A855F7] transition"
           >
             ← Back to AI Tools Directory
           </button>
@@ -58,19 +58,19 @@ export default function ToolsWorkspacePage() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-10">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2 max-w-2xl">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#00E68A]">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A855F7]">
             AI TOOLS WORKSPACE
           </span>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#F5F7F5]">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#F7F5FA]">
             Every AI generator in one unified studio
           </h1>
-          <p className="text-sm sm:text-base text-[#929D96]">
+          <p className="text-sm sm:text-base text-[#9D96AA]">
             Launch any specialized teacher generator, open the AI Living Textbook, or jump to student speaking and writing coaches.
           </p>
         </div>
         <Link
           href="/living-textbook"
-          className="inline-flex items-center gap-2 rounded-xl bg-[#00E68A] px-5 py-3 text-sm font-semibold text-[#030604] hover:bg-[#19f59d] shrink-0"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#A855F7] px-5 py-3 text-sm font-semibold text-[#05030A] hover:bg-[#C084FC] shrink-0"
         >
           <Sparkles className="h-4 w-4" />
           <span>AI Living Textbook</span>
@@ -86,15 +86,15 @@ export default function ToolsWorkspacePage() {
             className="studio-card p-6 text-left flex flex-col justify-between space-y-4 group"
           >
             <div className="space-y-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#080D0A] text-[#00E68A]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#0A0812] text-[#A855F7]">
                 <card.icon className="h-5 w-5" />
               </div>
-              <h2 className="font-display text-base font-semibold text-[#F5F7F5] group-hover:text-[#00E68A] transition">
+              <h2 className="font-display text-base font-semibold text-[#F7F5FA] group-hover:text-[#A855F7] transition">
                 {card.title}
               </h2>
-              <p className="text-xs text-[#929D96]">{card.desc}</p>
+              <p className="text-xs text-[#9D96AA]">{card.desc}</p>
             </div>
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#00E68A]">
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#A855F7]">
               <span>Launch Tool</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </span>
@@ -105,32 +105,32 @@ export default function ToolsWorkspacePage() {
       <div className="grid gap-5 md:grid-cols-2">
         <Link href="/student" className="studio-card p-6 flex items-center justify-between gap-4 group">
           <div className="flex items-center gap-4">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#00E68A]/30 bg-[#00E68A]/10 text-[#00E68A]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#A855F7]/30 bg-[#A855F7]/10 text-[#A855F7]">
               <MessageSquare className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-display text-lg font-semibold text-[#F5F7F5] group-hover:text-[#00E68A] transition">
+              <h3 className="font-display text-lg font-semibold text-[#F7F5FA] group-hover:text-[#A855F7] transition">
                 Student AI Speaking Partner
               </h3>
-              <p className="text-xs text-[#929D96]">Interactive text & voice dialogues with live grammar corrections</p>
+              <p className="text-xs text-[#9D96AA]">Interactive text & voice dialogues with live grammar corrections</p>
             </div>
           </div>
-          <ArrowRight className="h-4 w-4 text-[#00E68A]" />
+          <ArrowRight className="h-4 w-4 text-[#A855F7]" />
         </Link>
 
         <Link href="/student" className="studio-card p-6 flex items-center justify-between gap-4 group">
           <div className="flex items-center gap-4">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#00E68A]/30 bg-[#00E68A]/10 text-[#00E68A]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#A855F7]/30 bg-[#A855F7]/10 text-[#A855F7]">
               <PenTool className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-display text-lg font-semibold text-[#F5F7F5] group-hover:text-[#00E68A] transition">
+              <h3 className="font-display text-lg font-semibold text-[#F7F5FA] group-hover:text-[#A855F7] transition">
                 Student AI Writing Assistant
               </h3>
-              <p className="text-xs text-[#929D96]">Grammar & spelling analysis plus vocabulary upgrades</p>
+              <p className="text-xs text-[#9D96AA]">Grammar & spelling analysis plus vocabulary upgrades</p>
             </div>
           </div>
-          <ArrowRight className="h-4 w-4 text-[#00E68A]" />
+          <ArrowRight className="h-4 w-4 text-[#A855F7]" />
         </Link>
       </div>
     </div>
