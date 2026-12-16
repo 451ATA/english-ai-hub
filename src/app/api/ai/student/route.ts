@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { callStructuredJsonLLM } from "@/lib/llm-server";
 import { EnglishLevel } from "@/types";
 
 function buildDemoSpeakingReply(message: string, topic: string, level: EnglishLevel) {
@@ -135,64 +136,24 @@ export async function POST(req: NextRequest) {
 
     if (action === "speak") {
       const demo = buildDemoSpeakingReply(message || "", topic || "Daily Life", cefr);
-      if (process.env.OPENAI_API_KEY) {
-        try {
-          const res = await fetch("https://api.openai.com/v1/chat/completions", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
-            },
-            body: JSON.stringify({
-              model: process.env.OPENAI_MODEL || "gpt-4o-mini",
-              response_format: { type: "json_object" },
-              messages: [
-                {
-                  role: "system",
-                  content: `You are a warm English Speaking Partner for CEFR ${cefr} on topic "${topic}". Reply with JSON: { "reply": string, "coachingNote": string, "corrections": [{"issue": string, "fix": string, "explanation": string}] }`,
-                },
-                { role: "user", content: message || "" },
-              ],
-            }),
-          });
-          if (res.ok) {
-            const j = await res.json();
-            const parsed = JSON.parse(j.choices[0].message.content);
-            return NextResponse.json({ ...parsed, mode: "live" });
-          }
-        } catch {}
+      const live = await callStructuredJsonLLM({
+        systemPrompt: `You are a warm, encouraging English Speaking Partner for CEFR ${cefr} on topic "${topic}". Respond strictly in JSON with keys: "reply" (natural conversational reply + 1 follow-up question), "coachingNote" (short encouragement/level tip), and "corrections" (array of { "issue": string, "fix": string, "explanation": string }).`,
+        userPrompt: message || "",
+      });
+      if (live && typeof live.data === "object" && live.data !== null) {
+        return NextResponse.json({ ...(live.data as Record<string, unknown>), mode: "live", provider: live.provider });
       }
       return NextResponse.json(demo);
     }
 
     if (action === "write") {
       const demo = buildDemoWritingFeedback(text || "", cefr);
-      if (process.env.OPENAI_API_KEY) {
-        try {
-          const res = await fetch("https://api.openai.com/v1/chat/completions", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
-            },
-            body: JSON.stringify({
-              model: process.env.OPENAI_MODEL || "gpt-4o-mini",
-              response_format: { type: "json_object" },
-              messages: [
-                {
-                  role: "system",
-                  content: `You are an English Writing Assistant for CEFR ${cefr}. Analyze the student's writing and return JSON matching keys: score, summaryFeedback, issues ([{original, suggestion, reason, type}]), vocabularyUpgrades ([{basic, upgraded}]), improvedVersion.`,
-                },
-                { role: "user", content: text || "" },
-              ],
-            }),
-          });
-          if (res.ok) {
-            const j = await res.json();
-            const parsed = JSON.parse(j.choices[0].message.content);
-            return NextResponse.json({ ...parsed, mode: "live" });
-          }
-        } catch {}
+      const live = await callStructuredJsonLLM({
+        systemPrompt: `You are an English Writing Assistant for CEFR ${cefr}. Analyze the student's text and respond strictly in JSON matching these keys: "score" (number 0-100), "summaryFeedback" (string), "issues" (array of { "original": string, "suggestion": string, "reason": string, "type": "grammar" | "spelling" | "vocabulary" }), "vocabularyUpgrades" (array of { "basic": string, "upgraded": string }), "improvedVersion" (string).`,
+        userPrompt: text || "",
+      });
+      if (live && typeof live.data === "object" && live.data !== null) {
+        return NextResponse.json({ ...(live.data as Record<string, unknown>), mode: "live", provider: live.provider });
       }
       return NextResponse.json(demo);
     }

@@ -9,55 +9,8 @@ import {
   generateDemoTest,
   generateDemoWorksheet,
 } from "@/lib/ai-engine";
+import { callStructuredJsonLLM } from "@/lib/llm-server";
 import { EnglishLevel, ExerciseType, GameOutput, GradeLevel } from "@/types";
-
-async function callOpenAIJson(prompt: string): Promise<unknown | null> {
-  const key = process.env.OPENAI_API_KEY;
-  if (!key) return null;
-  const res = await fetch("https://api.openai.com/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${key}`,
-    },
-    body: JSON.stringify({
-      model: process.env.OPENAI_MODEL || "gpt-4o-mini",
-      response_format: { type: "json_object" },
-      messages: [
-        {
-          role: "system",
-          content: "You are an expert English curriculum designer. Return strictly valid JSON matching the requested schema.",
-        },
-        { role: "user", content: prompt },
-      ],
-    }),
-  });
-  if (!res.ok) return null;
-  const json = await res.json();
-  const text = json?.choices?.[0]?.message?.content;
-  return text ? JSON.parse(text) : null;
-}
-
-async function callGeminiJson(prompt: string): Promise<unknown | null> {
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) return null;
-  const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: "application/json" },
-      }),
-    }
-  );
-  if (!res.ok) return null;
-  const json = await res.json();
-  const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
-  return text ? JSON.parse(text) : null;
-}
 
 export async function POST(req: NextRequest) {
   try {
@@ -115,22 +68,22 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: "Unsupported generator tool" }, { status: 400 });
     }
 
-    // Attempt live AI generation only if server keys are configured
-    if (process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY) {
-      const schemaPrompt = `Generate an English teaching resource for tool="${tool}", grade=${grade}, CEFR=${level}, topic="${topic}", extra=${JSON.stringify(
+    const liveResult = await callStructuredJsonLLM({
+      systemPrompt:
+        "You are an expert English curriculum designer for Grades 5-11 and CEFR A1-B2. Return strictly valid JSON matching the exact keys and types of the provided template.",
+      userPrompt: `Generate an English teaching resource for tool="${tool}", grade=${grade}, CEFR=${level}, topic="${topic}", parameters=${JSON.stringify(
         params
-      )}. Return a JSON object matching the exact keys and structure of this example: ${JSON.stringify(demoData)}`;
+      )}. Follow this exact JSON schema and populate fresh, classroom-ready English educational content: ${JSON.stringify(
+        demoData
+      )}`,
+    });
 
-      try {
-        const live = process.env.GEMINI_API_KEY
-          ? await callGeminiJson(schemaPrompt)
-          : await callOpenAIJson(schemaPrompt);
-        if (live) {
-          return NextResponse.json({ mode: "live", data: live });
-        }
-      } catch {
-        // Fallback transparently to demo engine if live call fails
-      }
+    if (liveResult) {
+      return NextResponse.json({
+        mode: "live",
+        provider: liveResult.provider,
+        data: liveResult.data,
+      });
     }
 
     return NextResponse.json({ mode: "demo", data: demoData });

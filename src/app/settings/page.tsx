@@ -113,7 +113,7 @@ export default function SettingsPage() {
             <p className="text-xs text-[#929D96] mt-0.5">
               {aiMode === "live"
                 ? "Server-side AI key detected. Requests route securely through Next.js API handlers."
-                : "Running on transparent Studio Demo Engine. Configure GEMINI_API_KEY or OPENAI_API_KEY and Supabase env vars in .env.local to activate live cloud generation."}
+                : "Running on transparent Studio Demo Engine. Configure DEEPSEEK_API_KEY (or GEMINI_API_KEY / OPENAI_API_KEY) and Supabase env vars in .env.local or Vercel Environment Variables to activate live cloud generation."}
             </p>
           </div>
           <span
