@@ -1,0 +1,25 @@
+[
+  {
+    "id": "standard",
+    "default": true,
+    "name": "Gemma 4 E2B",
+    "file": "gemma-4-E2B_q4_0-it.gguf",
+    "repo": "google/gemma-4-E2B-it-qat-q4_0-gguf",
+    "revision": "675cff42a74c774d6cb76f76d8eacb49b48c9b93",
+    "size": 3349516256,
+    "sha256": "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634",
+    "needsRamGB": 7,
+    "license": "Apache 2.0"
+  },
+  {
+    "id": "small",
+    "name": "Qwen3.5 2B",
+    "file": "Qwen3.5-2B-Q4_K_M.gguf",
+    "repo": "unsloth/Qwen3.5-2B-GGUF",
+    "revision": "f6d5376be1edb4d416d56da11e5397a961aca8ae",
+    "size": 1280835840,
+    "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+    "needsRamGB": 4,
+    "license": "Apache 2.0"
+  }
+]

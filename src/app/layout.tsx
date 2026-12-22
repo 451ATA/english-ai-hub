@@ -1,41 +1,42 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import "@fontsource-variable/geologica";
+import "@fontsource-variable/golos-text";
+import "@fontsource-variable/shantell-sans";
 import "./globals.css";
-import { HubProvider } from "@/context/HubContext";
-import { GeometricBackdrop } from "@/components/GeometricBackdrop";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { ToastContainer } from "@/components/ToastContainer";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { Toasts } from "@/components/ui/Toasts";
+import { HubProvider } from "@/state/hub";
 
 export const metadata: Metadata = {
-  title: "English AI Hub — Smart Teaching & Learning",
+  title: { default: "English AI Hub", template: "%s | English AI Hub" },
   description:
-    "Premium AI-powered educational platform for English teachers and students. Transform textbooks into interactive lessons, build materials, and practice English.",
+    "Marks student writing, prepares English lessons and turns a textbook page into practice. The AI can run on your own computer.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F0F3FC" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A0E1E" },
+  ],
+};
+
+/** Runs before the first paint, so a dark page never flashes white. */
+const THEME = `try{var s=localStorage.getItem("eah_theme");document.documentElement.dataset.theme=s==="dark"||(!s&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}catch(e){}`;
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-          rel="stylesheet"
-        />
+        <script dangerouslySetInnerHTML={{ __html: THEME }} />
       </head>
-      <body className="min-h-screen bg-[#05030A] text-[#F7F5FA] antialiased selection:bg-[#A855F7]/30 selection:text-[#F7F5FA]">
+      <body className="flex min-h-screen flex-col">
         <HubProvider>
-          <GeometricBackdrop />
-          <div className="relative z-10 flex min-h-screen flex-col">
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
-          <ToastContainer />
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <Toasts />
         </HubProvider>
       </body>
     </html>

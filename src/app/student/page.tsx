@@ -1,5 +1,13 @@
-import { StudentWorkspaceView } from "@/components/student/StudentWorkspaceView";
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { StudentPractice } from "@/features/student/StudentPractice";
 
-export default function StudentPage() {
-  return <StudentWorkspaceView />;
+export const metadata: Metadata = { title: "Practice" };
+
+export default function Page() {
+  return (
+    <Suspense>
+      <StudentPractice />
+    </Suspense>
+  );
 }

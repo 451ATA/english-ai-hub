@@ -1,20 +1,85 @@
-# English AI Hub — Smart Teaching & Learning
+# English AI Hub
 
-A modern, AI-powered educational platform for English language teachers and students (Grades 5–11, CEFR A1–B2), built with **Next.js**, **React**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
+A site for English teachers and students, grades 5–11, levels A1–B2, in English and Kazakh. It marks writing, talks with students, prepares lessons and turns a textbook page into practice. The AI runs on your own computer: free, without keys and without internet.
 
-## Key Features
+## Быстрый старт
 
-- **AI Living Textbook (Signature Showcase)**: Upload a textbook page (JPG, PNG, PDF), paste a passage, or load a sample unit to generate an 8-tab interactive lesson (**Overview**, **Vocabulary** with Kazakh translations, **Grammar**, **Reading** in Original/Simplified/Advanced tiers, **Speaking**, **Exercises** with instant grading & explanations, **Games**, and **Listening** with TTS).
-- **Teacher AI Workspace**: Lesson Planner, Grammar Generator, Printable Worksheet Generator, 3-Tier Differentiation, Test Generator, Reading Generator, Classroom Game Generator, AI Assessment Rubrics, and real **PDF / DOCX** export.
-- **Student Personal Learning Space**: AI Speaking Partner (text & Web Speech API voice), Grammar Zone, Vocabulary Zone (flashcards & matching), Writing Assistant, leveled Reading Zone (`A1`–`B2`), Listening Zone, Game Zone, and Progress Analytics.
-- **Bilingual UI**: Switch between English (`EN`) and Kazakh (`ҚАЗ`).
-- **Transparent AI & Supabase Layer**: Runs out of the box in Studio Demo Mode and automatically switches to Live AI Mode when `GEMINI_API_KEY` or `OPENAI_API_KEY` is configured on the server. Includes [supabase/schema.sql](supabase/schema.sql) for auth & persistence.
+1. Нажмите **Code → Download ZIP** на GitHub и распакуйте архив (или `git clone`).
+2. Откройте папку и дважды щёлкните **`start.bat`** (Windows) или **`start.command`** (macOS, Linux).
+3. Через пару минут сайт сам откроется в браузере: http://localhost:3000
 
-## Getting Started
+При первом запуске файл сам ставит всё нужное. Если на компьютере нет Node.js, он скачает переносную копию прямо в папку проекта, права администратора не нужны. ИИ (3,3 ГБ) докачивается, пока вы уже пользуетесь сайтом; прогресс виден вверху страницы. Загрузку можно прервать, она продолжится с того же места.
+
+В следующий раз тот же файл открывает сайт за несколько секунд. Чтобы выключить сайт, закройте чёрное окно.
+
+- Windows может показать предупреждение о файле из интернета. Нажмите «Подробнее» и «Выполнить в любом случае».
+- macOS: в первый раз щёлкните по `start.command` правой кнопкой и выберите «Открыть».
+- Чтобы убрать всё, удалите папку проекта и папку `.english-ai-hub` в домашней папке (там лежит ИИ).
+
+## Quick start
+
+Download the ZIP or clone the repository, then double-click `start.bat` (Windows) or `start.command` (macOS, Linux). It installs everything, opens http://localhost:3000 and downloads the AI in the background. From a terminal it is the same thing:
+
+```bash
+npm start              # everything above
+npm start -- --no-ai   # without the AI model
+```
+
+It needs Windows 10 or newer, macOS or Linux, and 8 GB of memory for the AI. With 4–7 GB it takes a smaller model, with less it works without one.
+
+## Who answers
+
+The site tries these in order and always shows which one answered.
+
+| | What it is | How to turn it on |
+| --- | --- | --- |
+| On this computer | [Gemma 4 E2B](https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf) by Google, Apache 2.0, inside the site's own process ([llama.cpp](https://github.com/ggml-org/llama.cpp) through `node-llama-cpp`) | `start.bat` brings it. By hand: `npm run ai:setup`, test: `npm run ai:check` |
+| In the cloud | DeepSeek, Gemini or OpenAI | Put a key in `.env.local`, see `.env.example` |
+| Built in | Grammar rules, a school dictionary with Kazakh, photo and PDF reading, exercises made from your text, ready templates | Always on |
+
+To use your own GGUF file, set `LOCAL_MODEL_PATH`. On a hosting service such as Vercel only the cloud and built-in modes work: there is no room for a model file.
+
+## How mistakes are kept out
+
+A small model is good at correcting and at writing short texts, and bad at making tests. So it does only the first part:
+
+- **Exercises are built by code.** The model writes words with meanings and correct sentences. The code turns them into questions, so the right answer is known from the start (`src/ai/kit.ts`, `src/ai/grammar-questions.ts`).
+- **What cannot be built is checked.** The model answers its own question again without seeing the answer. A true-or-false fact must be confirmed from both sides. An answer about a text must stand in the text. Anything that fails is thrown away.
+- **Grammar rules and Kazakh translations are written by hand**, never by the model.
+- **A correction that rewrites the student's sentence** is replaced by the careful one from the rules.
+
+Facts in lesson texts are still written by a model, so read a sheet before the lesson. The site says so on every sheet.
+
+## Structure
+
+```
+start.bat, start.command   install and open the site
+scripts/                   the start script, model download and check
+src/
+  app/            pages and API routes, thin
+  features/       one folder per screen: home, teacher, student, textbook, library, progress, settings
+  components/     shared parts: sheet (documents), practice (exercises), marks (red pen), chat, ui, layout
+  ai/             what to ask a model and how to check the answer; one file per teacher tool
+  server/         who answers: local model, cloud, built-in; reading photos and PDF
+  lib/            logic without UI: grammar rules, text difference, exercises from text, export, languages
+  content/        dictionary, grammar rules, samples, ready exercises
+  state/          class, theme, library and results, saved in the browser
+tests/            npm test
+```
+
+To add a teacher tool, copy a file in `src/ai/tools`, describe its options, questions to the model, template and sheet, and list it in `src/ai/tools/index.ts`. The form, streaming, answers, PDF, Word and the library work without more code.
+
+## Development
 
 ```bash
 npm install
 npm run dev
+npm test
+npm run typecheck
+npm run build
 ```
 
-Copy `.env.example` to `.env.local` to connect live LLM providers and Supabase.
+- Colours of both themes are variables at the top of `src/app/globals.css`.
+- Results and saved sheets live only in the browser (`localStorage`). `supabase/schema.sql` is a draft for accounts and is not connected.
+- `stdout-update` is pinned in `package.json` because version 4.1.1 is published without the files `node-llama-cpp` needs.
+- Fonts: Geologica, Golos Text and Shantell Sans, all under the SIL Open Font License.

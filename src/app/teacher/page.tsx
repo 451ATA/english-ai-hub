@@ -1,5 +1,13 @@
-import { TeacherWorkspaceView } from "@/components/teacher/TeacherWorkspaceView";
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { TeacherTools } from "@/features/teacher/TeacherTools";
 
-export default function TeacherPage() {
-  return <TeacherWorkspaceView initialTab="overview" />;
+export const metadata: Metadata = { title: "Teacher tools" };
+
+export default function Page() {
+  return (
+    <Suspense>
+      <TeacherTools />
+    </Suspense>
+  );
 }

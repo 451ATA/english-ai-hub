@@ -1,39 +1,44 @@
 import type { Config } from "tailwindcss";
 
+/** Colours live in globals.css, so the light and the dark theme change in one place. */
+const color = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 const config: Config = {
-  content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./src/**/*.{ts,tsx}"],
+  darkMode: ["selector", '[data-theme="dark"]'],
   theme: {
     extend: {
       colors: {
-        obsidian: "#05030A",
-        surface: "#0A0812",
-        card: "#110D1C",
-        violet: {
-          accent: "#A855F7",
-          secondary: "#7E22CE",
-          muted: "#3B1D5E",
-        },
-        text: {
-          primary: "#F7F5FA",
-          secondary: "#9D96AA",
-        },
+        canvas: color("canvas"),
+        paper: color("paper"),
+        ink: { DEFAULT: color("ink"), soft: color("ink-soft") },
+        ice: color("ice"),
+        /** Fills with white text on them. */
+        cobalt: { DEFAULT: color("cobalt"), dark: color("cobalt-dark") },
+        /** The same blue as text: lighter on a dark page. */
+        accent: color("accent"),
+        pen: color("pen"),
+        leaf: color("leaf"),
+        sky: color("sky"),
+        mint: color("mint"),
+        peach: color("peach"),
+        lilac: color("lilac"),
+        /** The same in both themes. `night` is also the text colour on `marker`. */
+        marker: "#FFD426",
+        night: { DEFAULT: "#0C1433", soft: "#1A2450" },
       },
       fontFamily: {
-        display: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["Geologica Variable", "system-ui", "sans-serif"],
+        sans: ["Golos Text Variable", "system-ui", "sans-serif"],
+        hand: ["Shantell Sans Variable", "Segoe Print", "cursive"],
       },
       borderRadius: {
-        xl: "12px",
-        "2xl": "16px",
-        "3xl": "20px",
+        panel: "1.75rem",
+        hero: "2.5rem",
       },
       boxShadow: {
-        violet: "0 0 36px -6px rgba(168, 85, 247, 0.16)",
-        "emerald-sm": "0 0 20px -4px rgba(168, 85, 247, 0.14)",
+        sheet: "0 1px 2px rgb(var(--shade) / 0.06), 0 24px 48px -28px rgb(var(--shade) / 0.35)",
+        float: "0 1px 2px rgb(var(--shade) / 0.08), 0 12px 32px -12px rgb(var(--shade) / 0.28)",
       },
     },
   },
