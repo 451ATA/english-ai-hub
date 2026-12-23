@@ -85,4 +85,7 @@ npm run build
 - Colours of both themes are variables at the top of `src/app/globals.css`.
 - Results and saved sheets live only in the browser (`localStorage`). `supabase/schema.sql` is a draft for accounts and is not connected.
 - `stdout-update` is pinned in `package.json` because version 4.1.1 is published without the files `node-llama-cpp` needs.
-- Fonts: Geologica, Golos Text and Shantell Sans, all under the SIL Open Font License.
+
+## License
+
+[MIT](LICENSE): use, change and share the project freely, and keep the copyright notice. Parts made by others keep their own terms: the fonts Geologica, Golos Text and Shantell Sans are under the SIL Open Font License, the Gemma 4 model is under Apache 2.0 and is downloaded separately.
