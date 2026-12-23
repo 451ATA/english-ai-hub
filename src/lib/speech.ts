@@ -23,12 +23,14 @@ export const stopSpeaking = () => {
 
 interface Recognition {
   lang: string;
+  continuous: boolean;
   interimResults: boolean;
   onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-  onerror: (() => void) | null;
+  onerror: ((event: { error: string }) => void) | null;
   onend: (() => void) | null;
   start(): void;
   stop(): void;
+  abort(): void;
 }
 
 const recognitionClass = () => {
@@ -39,20 +41,92 @@ const recognitionClass = () => {
 
 export const canListen = () => Boolean(recognitionClass());
 
-/** Listen to one phrase. Returns a function that stops listening. */
-export function listenOnce(handlers: { onText: (text: string) => void; onError: () => void; onEnd: () => void }): () => void {
-  const Recognition = recognitionClass();
-  if (!Recognition) {
-    handlers.onError();
-    handlers.onEnd();
-    return () => undefined;
-  }
-  const recognition = new Recognition();
-  recognition.lang = "en-US";
-  recognition.interimResults = false;
-  recognition.onresult = (event) => handlers.onText(Array.from(event.results, (r) => r[0].transcript).join(" "));
-  recognition.onerror = handlers.onError;
-  recognition.onend = handlers.onEnd;
-  recognition.start();
-  return () => recognition.stop();
+/** "stopped": the person turned the microphone off. "quiet": nobody spoke for a minute. */
+export type ListenEnd = "stopped" | "quiet" | "failed";
+
+const QUIET_LIMIT = 60_000;
+/** The browser sends the last words after stop. If it never does, do not wait longer than this. */
+const LAST_WORDS = 4_000;
+
+/**
+ * Listen until `stop` is called. Browsers end a recognition by themselves after a pause,
+ * so it starts again and the words from before the pause are kept.
+ */
+export function listen(handlers: { onText: (text: string) => void; onEnd: (text: string, why: ListenEnd) => void }) {
+  let before = "";
+  let now = "";
+  let why: ListenEnd | null = null;
+  let over = false;
+  let heardAt = Date.now();
+  let recognition: Recognition | undefined;
+
+  const whole = () => `${before} ${now}`.trim();
+  const end = (reason: ListenEnd) => {
+    if (over) return;
+    over = true;
+    handlers.onEnd(whole(), reason);
+  };
+
+  const run = () => {
+    const Recognition = recognitionClass();
+    if (!Recognition) return end("failed");
+    const startedAt = Date.now();
+    recognition = new Recognition();
+    recognition.lang = "en-US";
+    // Chrome on Android repeats the same words in this mode.
+    recognition.continuous = !/android/i.test(navigator.userAgent);
+    recognition.interimResults = true;
+    recognition.onresult = (event) => {
+      if (over) return;
+      now = Array.from(event.results, (r) => r[0].transcript.trim())
+        .filter(Boolean)
+        .join(" ");
+      heardAt = Date.now();
+      handlers.onText(whole());
+    };
+    recognition.onerror = ({ error }) => {
+      if (error !== "no-speech") why ??= "failed";
+    };
+    recognition.onend = () => {
+      if (over) return;
+      const brokeAtOnce = !now && Date.now() - startedAt < 300;
+      before = whole();
+      now = "";
+      if (why) end(why);
+      else if (brokeAtOnce) end("failed");
+      else if (Date.now() - heardAt > QUIET_LIMIT) end("quiet");
+      else run();
+    };
+    try {
+      recognition.start();
+    } catch {
+      end("failed");
+    }
+  };
+  run();
+
+  return {
+    stop() {
+      if (over || why) return;
+      why = "stopped";
+      recognition?.stop();
+      setTimeout(() => {
+        if (over) return;
+        end("stopped");
+        recognition?.abort();
+      }, LAST_WORDS);
+    },
+    /** Turn the microphone off and forget the words. */
+    cancel() {
+      over = true;
+      recognition?.abort();
+    },
+  };
+}
+
+/** Nobody can say a capital letter or a full stop, so spoken words get them before the check. */
+export function asWritten(spoken: string): string {
+  const text = spoken.trim().replace(/\s+/g, " ");
+  if (!text) return "";
+  return text.charAt(0).toUpperCase() + text.slice(1) + (/[.!?]$/.test(text) ? "" : ".");
 }

@@ -12,9 +12,9 @@ export function Toasts() {
       {toasts.map((toast) => (
         <div
           key={toast.id}
-          className="arrive pointer-events-auto flex max-w-md items-center gap-4 rounded-full bg-night px-6 py-3.5 text-white shadow-float ring-1 ring-white/15"
+          className="arrive pointer-events-auto flex max-w-md items-center gap-4 rounded-3xl bg-night px-6 py-3.5 text-white shadow-float ring-1 ring-white/15"
         >
-          <span className="min-w-0 truncate">{toast.text}</span>
+          <span className="min-w-0 line-clamp-3">{toast.text}</span>
           {toast.action && (
             <button
               type="button"

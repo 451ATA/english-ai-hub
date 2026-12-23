@@ -248,6 +248,9 @@ export async function composeSpeaking(
   return { reply, corrected, issues };
 }
 
+/** The longest message in a talk, in characters: about three minutes of speech. */
+export const MAX_MESSAGE = 2000;
+
 export const SPEAKING_TOPICS = ["Daily life", "Travel", "School", "Technology", "Nature", "Hobbies"] as const;
 
 const QUESTIONS: Record<string, string[]> = {

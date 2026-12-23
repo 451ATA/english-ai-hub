@@ -14,6 +14,7 @@ A site for English teachers and students, grades 5–11, levels A1–B2, in Engl
 
 - Windows может показать предупреждение о файле из интернета. Нажмите «Подробнее» и «Выполнить в любом случае».
 - macOS: в первый раз щёлкните по `start.command` правой кнопкой и выберите «Открыть».
+- Говорить с собеседником можно голосом (**Practice → Speaking**): **Enter** включает микрофон, второе нажатие **Enter** выключает его и отправляет ответ.
 - Чтобы убрать всё, удалите папку проекта и папку `.english-ai-hub` в домашней папке (там лежит ИИ).
 
 ## Quick start
@@ -26,6 +27,8 @@ npm start -- --no-ai   # without the AI model
 ```
 
 It needs Windows 10 or newer, macOS or Linux, and 8 GB of memory for the AI. With 4–7 GB it takes a smaller model, with less it works without one.
+
+To talk by voice, open **Practice → Speaking** in Chrome or Edge and press **Enter**. Press it again to turn the microphone off and send the answer.
 
 ## Who answers
 

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { countCorrections, diffWords } from "../src/lib/diff.ts";
+import { countCorrections, diffWords, sameWords, withMarks } from "../src/lib/diff.ts";
 import { checkText } from "../src/lib/grammar-rules.ts";
 import { parsePartialJson } from "../src/lib/partial-json.ts";
 import { gapsFromText, lemma, sameAnswer, scramble, splitSentences, wordsFromText } from "../src/lib/text-tools.ts";
@@ -82,6 +82,24 @@ for (const sentence of correct) {
     assert.deepEqual(result.issues, []);
   });
 }
+
+test("a spoken sentence gets marks and capitals, but keeps its own words", () => {
+  const cases = [
+    ["yes we eat eggs", "Yes, we eat eggs.", "Yes, we eat eggs."],
+    ["I go to school yesterday and he like it.", "I went to school yesterday, and he likes it.", "I go to school yesterday, and he like it."],
+    [
+      "I get up at seven my brother go school then I read",
+      "I get up at seven. My brother goes to school. Then I read.",
+      "I get up at seven. My brother go school. Then I read.",
+    ],
+    ["I am agree with my friend.", "I agree with my friend.", "I am agree with my friend."],
+    ["Do you like tea.", "Do you like tea?", "Do you like tea?"],
+    ["I don't know.", "I don't know.", "I don't know."],
+  ];
+  for (const [said, corrected, shown] of cases) assert.equal(withMarks(said, corrected), shown);
+  assert.ok(sameWords("yes", "Yes,"));
+  assert.ok(!sameWords("like", "likes"));
+});
 
 test("diff marks only what changed", () => {
   const parts = diffWords("I am agree with you.", "I agree with you.");

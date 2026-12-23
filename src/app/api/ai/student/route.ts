@@ -1,4 +1,4 @@
-import { builtinSpeaking, checkWriting, composePractice, composeSpeaking, composeWriting } from "@/ai/student";
+import { builtinSpeaking, checkWriting, composePractice, composeSpeaking, composeWriting, MAX_MESSAGE } from "@/ai/student";
 import { GRAMMAR_SETS } from "@/content/practice";
 import { badRequest, cleanLine, cleanText, readBody, streamAnswer } from "@/server/ai";
 import type { ChatTurn } from "@/server/ai/types";
@@ -33,7 +33,7 @@ export async function POST(request: Request) {
   }
 
   if (body.action === "speak") {
-    const message = cleanText(body.message, 1000);
+    const message = cleanText(body.message, MAX_MESSAGE);
     if (!message) return badRequest("Write something first");
     const topic = cleanLine(body.topic, 80) || "Daily life";
     const turn = Math.max(1, Math.round(Number(body.turn)) || 1);
