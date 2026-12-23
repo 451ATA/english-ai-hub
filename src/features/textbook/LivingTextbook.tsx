@@ -77,11 +77,13 @@ function SourceForm({ onStart }: { onStart: (title: string, text: string) => voi
       const form = new FormData();
       form.append("file", chosen);
       const response = await fetch("/api/textbook/extract", { method: "POST", body: form });
-      const result = await response.json();
       if (!response.ok) {
-        setFile({ status: "error", message: t.textbook.errors[result.code] ?? t.textbook.errors.unreadable });
+        // A hosting service refuses a big file by itself, with a page instead of JSON.
+        const code = response.status === 413 ? "too-big" : (await response.json().catch(() => null))?.code;
+        setFile({ status: "error", message: code === "busy" ? t.common.tooMany : (t.textbook.errors[code] ?? t.textbook.errors.unreadable) });
         return;
       }
+      const result = await response.json();
       setText(result.text);
       setTitle(chosen.name.replace(/\.[^.]+$/, ""));
       setFile({ status: "ready", message: t.textbook.fileReady });

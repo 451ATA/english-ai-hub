@@ -18,7 +18,7 @@ function readHistory(value: unknown): ChatTurn[] {
 
 export async function POST(request: Request) {
   const body = await readBody(request);
-  if (!body) return badRequest("Send JSON");
+  if (body instanceof Response) return body;
   const level = LEVELS.includes(body.level as EnglishLevel) ? (body.level as EnglishLevel) : "B1";
   const signal = request.signal;
 

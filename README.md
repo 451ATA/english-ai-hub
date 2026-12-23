@@ -53,6 +53,18 @@ A small model is good at correcting and at writing short texts, and bad at makin
 
 Facts in lesson texts are still written by a model, so read a sheet before the lesson. The site says so on every sheet.
 
+## Security
+
+- Requests are accepted only from the site itself, are limited in size and in number (150 answers and 30 files a minute from one address, enough for a class) and get a time limit.
+- A file is recognised by its content, not by its name. Broken files and pictures that unpack into something huge are refused.
+- The browser runs and loads nothing from other addresses, and other sites cannot show this one in a frame (`next.config.ts`).
+- There are no accounts and no database: results and sheets stay in the browser of each person.
+- Node.js and the model are checked by their SHA-256 after the download. On your own computer the site opens only for that computer.
+
+If you add a key of a cloud model, put it in `.env.local` or in the settings of the hosting service, never in the code, and set a spending limit at the AI service: the counters above live in memory and do not replace it.
+
+Found a hole? Open an issue without the details and say that it is about security.
+
 ## Structure
 
 ```

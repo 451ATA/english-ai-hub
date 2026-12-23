@@ -182,7 +182,7 @@ export function SpeakingZone() {
           )}
           {state.status === "error" && (
             <li role="alert" className="text-pen">
-              {t.student.failed}
+              {state.error === "busy" ? t.common.tooMany : t.student.failed}
             </li>
           )}
         </ol>

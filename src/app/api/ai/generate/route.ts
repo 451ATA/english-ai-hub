@@ -22,8 +22,9 @@ function cleanOptions(tool: Tool, raw: unknown): Record<string, string> {
 
 export async function POST(request: Request) {
   const body = await readBody(request);
-  const tool = getTool(String(body?.tool ?? ""));
-  if (!body || !tool) return badRequest("Unknown tool");
+  if (body instanceof Response) return body;
+  const tool = getTool(String(body.tool ?? ""));
+  if (!tool) return badRequest("Unknown tool");
 
   const topic = cleanLine(body.topic, 160);
   if (!topic) return badRequest("Write a topic first");

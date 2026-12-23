@@ -5,6 +5,7 @@
 import { parsePartialJson } from "../../lib/partial-json.ts";
 import { conform } from "../../lib/schema.ts";
 import type { EngineKind, EngineStatus } from "../../types/index.ts";
+import { guard, readLimited, refuse } from "../guard.ts";
 import { cloudProviders } from "./cloud.ts";
 import { findModel, localStatus, runLocal, warmUp as warmUpLocal } from "./local.ts";
 import type { AiRequest, Ask, OnText } from "./types.ts";
@@ -109,14 +110,21 @@ export function streamAnswer({ signal, compose, builtin }: StreamOptions): Respo
 
 export const badRequest = (message: string) => Response.json({ error: message }, { status: 400 });
 
-/** Read a JSON body without trusting it. */
-export async function readBody(request: Request): Promise<Record<string, unknown> | null> {
+const MAX_BODY = 256 * 1024;
+
+/** Read a JSON body without trusting it. Returns a refusal if the request must not go on. */
+export async function readBody(request: Request): Promise<Record<string, unknown> | Response> {
+  const refusal = guard(request, "ai");
+  if (refusal) return refusal;
+  const bytes = await readLimited(request, MAX_BODY);
+  if (!bytes) return refuse("too-big");
   try {
-    const body = await request.json();
-    return body && typeof body === "object" && !Array.isArray(body) ? body : null;
+    const body = JSON.parse(new TextDecoder().decode(bytes));
+    if (body && typeof body === "object" && !Array.isArray(body)) return body;
   } catch {
-    return null;
+    // Not JSON.
   }
+  return badRequest("Send JSON");
 }
 
 /** Trim user text and keep it to a length a small model can read. */

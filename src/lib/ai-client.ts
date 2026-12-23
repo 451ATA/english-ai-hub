@@ -13,7 +13,8 @@ export interface Answer {
   failed: boolean;
 }
 
-export type AiErrorCode = "needs-model" | "failed";
+/** "busy": too many requests from this network in a minute. */
+export type AiErrorCode = "needs-model" | "failed" | "busy";
 
 export class AiError extends Error {
   code: AiErrorCode;
@@ -42,6 +43,7 @@ export async function askAi(url: string, body: unknown, { signal, onStart, onPar
     body: JSON.stringify(body),
     signal,
   });
+  if (response.status === 429) throw new AiError("busy");
   if (!response.ok || !response.body) throw new AiError("failed");
 
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();

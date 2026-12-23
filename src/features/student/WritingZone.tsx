@@ -134,7 +134,7 @@ export function WritingZone() {
                 {summary.clean} / {summary.total} {t.student.cleanSentences}
               </p>
             )}
-            {state.status === "error" && <p className="text-pen">{t.student.failed}</p>}
+            {state.status === "error" && <p className="text-pen">{state.error === "busy" ? t.common.tooMany : t.student.failed}</p>}
             {checked.rulesOnly && <p className="text-sm text-ink-soft">{checked.first ? t.student.quickMarks : t.student.byRules}</p>}
           </div>
         )}

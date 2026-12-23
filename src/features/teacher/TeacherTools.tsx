@@ -145,7 +145,7 @@ export function TeacherTools() {
                   </p>
                 ) : state.status === "error" ? (
                   <p role="alert" className="max-w-[44ch] text-xl leading-relaxed text-pen">
-                    {state.error === "needs-model" ? t.teacher.needsModel : t.teacher.error}
+                    {state.error === "needs-model" ? t.teacher.needsModel : state.error === "busy" ? t.common.tooMany : t.teacher.error}
                   </p>
                 ) : (
                   <>

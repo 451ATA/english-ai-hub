@@ -71,7 +71,7 @@ export function GrammarZone() {
             {busy ? t.student.thinking : t.student.moreQuestions}
           </Button>
           {engine?.kind === "builtin" && <p className="text-sm text-ink-soft">{t.student.needsModel}</p>}
-          {state.status === "error" && <p className="text-pen">{t.student.failed}</p>}
+          {state.status === "error" && <p className="text-pen">{state.error === "busy" ? t.common.tooMany : t.student.failed}</p>}
         </div>
       </div>
     </div>

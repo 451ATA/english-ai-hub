@@ -21,9 +21,9 @@
     "@fontsource-variable/shantell-sans": "^5.2.8",
     "@tesseract.js-data/eng": "^1.0.0",
     "docx": "^9.0.3",
-    "jspdf": "^2.5.2",
+    "jspdf": "^4.2.1",
     "lucide-react": "^0.468.0",
-    "next": "^15.1.6",
+    "next": "^15.5.31",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tesseract.js": "^7.0.0",
@@ -37,11 +37,15 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "autoprefixer": "^10.4.20",
-    "postcss": "^8.4.49",
+    "postcss": "^8.5.35",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.2"
   },
   "overrides": {
-    "stdout-update": "4.0.1"
+    "stdout-update": "4.0.1",
+    "next": {
+      "postcss": "$postcss"
+    },
+    "tar": "^8.1.12"
   }
 }

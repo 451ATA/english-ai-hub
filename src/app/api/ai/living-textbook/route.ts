@@ -8,8 +8,9 @@ export const maxDuration = 60;
 /** One section of the lesson per request. The page asks for them one after another. */
 export async function POST(request: Request) {
   const body = await readBody(request);
-  const id = body?.section as SectionId;
-  if (!body || !SECTIONS.includes(id)) return badRequest("Unknown section");
+  if (body instanceof Response) return body;
+  const id = body.section as SectionId;
+  if (!SECTIONS.includes(id)) return badRequest("Unknown section");
 
   const source = cleanText(body.text, 6000);
   if (source.length < 40) return badRequest("The text is too short for a lesson");

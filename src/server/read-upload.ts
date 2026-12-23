@@ -1,5 +1,7 @@
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { canReadPhotosInCloud, readPhotoInCloud } from "./ai/cloud.ts";
+import { fileKind, pixels } from "./file-kind.ts";
 
 export type UploadErrorCode = "too-big" | "wrong-type" | "no-text";
 
@@ -11,8 +13,11 @@ export class UploadError extends Error {
   }
 }
 
-const MAX_BYTES = 12 * 1024 * 1024;
-const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
+export const MAX_BYTES = 12 * 1024 * 1024;
+const MAX_PIXELS = 60_000_000;
+/** The page needs a few thousand letters, so a whole book is not read to the end. */
+const PDF_PAGES = Array.from({ length: 30 }, (_, i) => i + 1);
+const OCR_MS = 50_000;
 
 /** Join lines that a page layout has broken, keep real paragraphs. */
 export const tidyText = (raw: string) =>
@@ -24,46 +29,61 @@ export const tidyText = (raw: string) =>
     .filter((p) => /[A-Za-z]{2,}/.test(p))
     .join("\n\n");
 
-async function readPhoto(file: File, bytes: Uint8Array, signal: AbortSignal): Promise<string> {
+async function readPhoto(type: string, bytes: Uint8Array, signal: AbortSignal): Promise<string> {
   if (canReadPhotosInCloud()) {
     try {
-      return await readPhotoInCloud(file.type, Buffer.from(bytes).toString("base64"), signal);
+      return await readPhotoInCloud(type, Buffer.from(bytes).toString("base64"), signal);
     } catch (error) {
       console.error("[textbook] cloud reading failed, using local OCR:", error instanceof Error ? error.message : error);
     }
   }
+  // The language data ships with the project, so this works without internet.
+  const langPath = join(process.cwd(), "node_modules", "@tesseract.js-data", "eng", "4.0.0_best_int");
+  if (!existsSync(langPath)) throw new Error("The data of the photo reader is missing");
+
+  // The reader reports some errors only through this handler. Without it a broken photo stops the whole site.
+  let fail!: (error: Error) => void;
+  const failed = new Promise<never>((_, reject) => (fail = reject));
+  failed.catch(() => {});
+  const timer = setTimeout(() => fail(new Error("The photo takes too long to read")), OCR_MS);
+
   const { createWorker } = await import("tesseract.js");
-  const worker = await createWorker("eng", 1, {
-    // The language data ships with the project, so this works without internet.
-    langPath: join(process.cwd(), "node_modules", "@tesseract.js-data", "eng", "4.0.0_best_int"),
-    gzip: true,
-    cacheMethod: "none",
-  });
+  const starting = createWorker("eng", 1, { langPath, gzip: true, cacheMethod: "none", errorHandler: (error) => fail(new Error(String(error))) });
   try {
-    const { data } = await worker.recognize(Buffer.from(bytes));
+    const worker = await Promise.race([starting, failed]);
+    const { data } = await Promise.race([worker.recognize(Buffer.from(bytes)), failed]);
     return data.text;
   } finally {
-    await worker.terminate();
+    clearTimeout(timer);
+    starting.then((worker) => worker.terminate()).catch(() => {});
   }
 }
 
 async function readPdf(bytes: Uint8Array): Promise<string> {
   const { extractText, getDocumentProxy } = await import("unpdf");
   const pdf = await getDocumentProxy(bytes);
-  const { text } = await extractText(pdf, { mergePages: false });
+  const { text } = await extractText(pdf, { mergePages: false, pages: PDF_PAGES });
   return text.join("\n\n");
 }
 
 export async function readUpload(file: File, signal: AbortSignal): Promise<{ text: string; from: "photo" | "pdf" | "text" }> {
   if (file.size > MAX_BYTES) throw new UploadError("too-big");
-  const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
-  const isPhoto = PHOTO_TYPES.includes(file.type);
-  const isText = file.type.startsWith("text/") || /\.txt$/i.test(file.name);
-  if (!isPdf && !isPhoto && !isText) throw new UploadError("wrong-type");
-
   const bytes = new Uint8Array(await file.arrayBuffer());
-  const raw = isPdf ? await readPdf(bytes) : isPhoto ? await readPhoto(file, bytes, signal) : new TextDecoder().decode(bytes);
+  const found = fileKind(bytes);
+  if (!found) throw new UploadError("wrong-type");
+  if (found.kind === "photo") {
+    const size = pixels(bytes);
+    if (size === null) throw new Error("The photo is broken");
+    if (size > MAX_PIXELS) throw new UploadError("too-big");
+  }
+
+  const raw =
+    found.kind === "pdf"
+      ? await readPdf(bytes)
+      : found.kind === "photo"
+        ? await readPhoto(found.type, bytes, signal)
+        : new TextDecoder().decode(bytes);
   const text = tidyText(raw);
   if (text.length < 20) throw new UploadError("no-text");
-  return { text: text.slice(0, 6000), from: isPdf ? "pdf" : isPhoto ? "photo" : "text" };
+  return { text: text.slice(0, 6000), from: found.kind };
 }

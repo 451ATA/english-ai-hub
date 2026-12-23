@@ -1,12 +1,20 @@
-import { readUpload, UploadError } from "@/server/read-upload";
+import { guard, readLimited, refuse } from "@/server/guard";
+import { MAX_BYTES, readUpload, UploadError } from "@/server/read-upload";
 
 export const maxDuration = 60;
 
 /** A textbook page (photo, PDF or TXT) in, plain text out. */
 export async function POST(request: Request) {
+  const refusal = guard(request, "upload");
+  if (refusal) return refusal;
+  // The form adds a few lines around the file.
+  const body = await readLimited(request, MAX_BYTES + 64 * 1024);
+  if (!body) return refuse("too-big");
+
   let file: FormDataEntryValue | null = null;
   try {
-    file = (await request.formData()).get("file");
+    const form = new Response(body, { headers: { "Content-Type": request.headers.get("content-type") ?? "" } });
+    file = (await form.formData()).get("file");
   } catch {
     // handled below
   }
